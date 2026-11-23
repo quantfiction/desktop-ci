@@ -1,0 +1,86 @@
+# MindHive's desktop CI contract: the former hard-coded gate profile.
+version = 1
+project = "mindhive"
+
+[source]
+lockfile = "pnpm-lock.yaml"
+# A reviewed legacy CLI update-check toggle in the tracked direnv loader; inspected, never executed.
+envrc_allow = ["export BEADS_SKIP_UPDATE_CHECK=true", "export BEADS_SKIP_UPDATE_CHECK=false"]
+
+[toolchain.pins]
+node = "24.19.0"
+pnpm = "10.33.4"
+
+# Test-only fixture env. Committed, so never a secret; generated secrets live in the guest's fixture file.
+[env]
+APP_ENV = "development"
+NODE_ENV = "test"
+POSTGRES_USER = "second_brain"
+POSTGRES_DB = "second_brain"
+QDRANT_URL = "http://localhost:6335"
+HAS_DEV_DB = "1"
+HAS_QDRANT = "1"
+OPENAI_API_KEY = "dummy-key-for-ci-testing"
+NEXTAUTH_URL = "http://localhost:3000"
+
+[fixture]
+env_file = ".env"
+guest_env = ["POSTGRES_PASSWORD", "MINDHIVE_TEST_RUNNER_PASSWORD", "DATABASE_URL", "ADMIN_DATABASE_URL", "AUTH_SECRET"]
+
+# The guest's long-lived test cluster, with a fresh database per job.
+[[service]]
+kind = "postgres"
+mode = "persistent"
+port = 5450
+[service.job_database]
+admin_url_env = "ADMIN_DATABASE_URL"
+runner_role = "mindhive_test_runner"
+runner_password_env = "MINDHIVE_TEST_RUNNER_PASSWORD"
+export = { DATABASE_URL = "runner", ADMIN_DATABASE_URL = "admin", AGENT_RUNS_DEV_DATABASE_URL = "runner" }
+
+[[service]]
+kind = "tcp"
+ports = [6335, 6336]
+health_http = "http://localhost:6335/healthz"
+
+[[setup]]
+name = "frozen-install"
+run = ["pnpm", "install", "--frozen-lockfile", "--ignore-scripts", "--network-concurrency=4"]
+network = true
+timeout = 600
+
+[[setup]]
+name = "local-esm-patch"
+run = ["node", "scripts/patch-esm-exports.cjs"]
+
+[[setup]]
+name = "ci-dependency-bootstrap"
+run = ["bash", "scripts/setup-build.sh", "--concurrency=2"]
+timeout = 600
+
+[[prepare]]
+name = "fixture-migrations"
+run = ["bash", "scripts/migrate.sh"]
+timeout = 600
+
+[checks]
+census = "preflight-history"
+timeout = 1260
+
+[[checks.phase]]
+name = "lint"
+run = ["bash", "scripts/preflight.sh", "--no-build", "--lint-only"]
+warm_run = ["bash", "scripts/preflight.sh", "--all", "--no-build", "--lint-only"]
+
+[[checks.phase]]
+name = "typecheck"
+run = ["bash", "scripts/preflight.sh", "--no-build", "--typecheck-only"]
+warm_run = ["bash", "scripts/preflight.sh", "--all", "--no-build", "--typecheck-only"]
+
+[[checks.phase]]
+name = "test"
+run = ["bash", "scripts/preflight.sh", "--no-build", "--test-only"]
+warm_run = ["bash", "scripts/preflight.sh", "--all", "--no-build", "--test-only"]
+
+[bisect]
+run = ["pnpm", "exec", "turbo", "run", "{task}", "--filter={package}"]

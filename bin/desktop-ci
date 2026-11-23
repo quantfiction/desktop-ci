@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+"""desktop-ci entry point: run a repo's checks for one commit on the desktop CI VM."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from desktop_ci.remote import main  # noqa: E402
+
+raise SystemExit(main())

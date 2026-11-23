@@ -1,0 +1,55 @@
+version = 1
+project = "example-service"
+
+[toolchain.pins]
+node = "24.19.0"
+pnpm = "10.33.4"
+
+[env]
+NODE_ENV = "test"
+# The test global setup starts a throwaway cluster from these binaries (no Docker on the guest).
+TEST_POSTGRES_BIN = "/usr/lib/postgresql/18/bin"
+
+[[setup]]
+name = "install"
+run = ["pnpm", "install", "--frozen-lockfile", "--ignore-scripts", "--network-concurrency=4"]
+network = true
+timeout = 600
+
+[[setup]]
+name = "build-libs"
+run = ["pnpm", "exec", "turbo", "run", "build", "--filter=./contracts", "--filter=./packages/*", "--output-logs=errors-only"]
+timeout = 900
+
+# The dashboard's postinstall (`nuxt prepare`), which `pnpm install` would run: the install above skips
+# lifecycle scripts, and without the generated apps/dashboard/.nuxt/ tsconfigs the dashboard's typed lint
+# cannot parse apps/dashboard/server/**. desktop-phase.test.ts requires a step for each workspace lifecycle script.
+[[setup]]
+name = "dashboard-nuxt-prepare"
+run = ["pnpm", "--filter", "@example/dashboard", "run", "postinstall"]
+timeout = 300
+
+[checks]
+# Phases and census are what desktop-ci's `preflight-history` census needs: a history row per phase and
+# Vitest JSON reports (packages/test-run-log/src/desktop-phase.ts). The caller's required profile (--require)
+# pins the same phases and sets the floors; the three phases together are `mise run verify`.
+census = "preflight-history"
+timeout = 2400
+
+[[checks.phase]]
+name = "lint"
+run = ["node", "packages/test-run-log/src/desktop-phase.ts", "--pipeline", "lint"]
+warm_run = ["node", "packages/test-run-log/src/desktop-phase.ts", "--all", "lint"]
+
+[[checks.phase]]
+name = "typecheck"
+run = ["node", "packages/test-run-log/src/desktop-phase.ts", "--pipeline", "typecheck"]
+warm_run = ["node", "packages/test-run-log/src/desktop-phase.ts", "--all", "typecheck"]
+
+[[checks.phase]]
+name = "test"
+run = ["node", "packages/test-run-log/src/desktop-phase.ts", "--pipeline", "test"]
+warm_run = ["node", "packages/test-run-log/src/desktop-phase.ts", "--all", "test"]
+
+[limits]
+job_seconds = 3300

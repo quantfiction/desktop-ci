@@ -1,0 +1,4893 @@
+{
+ "argus-example-green": {
+  "events": [
+   [
+    "reset_workspace",
+    [],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "mkdirs",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle/manifest.json",
+     "600",
+     "excl"
+    ],
+    "26f05c45b7ef53df56bf81f1debed5ad682605a57e8ae67d1e32883ac78cd583"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle/source.pack",
+     "600",
+     "excl"
+    ],
+    "4e03c5e500d33132d9bda1452f82e2258acfa7ff8e45146796010a89f34cd081"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/receiver.py",
+     "600",
+     "excl"
+    ],
+    "71f182dd5123f365d6e0d28568551d48dc5ed0b48e09a4d0c1c255dfd853feb5"
+   ],
+   [
+    "write_pins",
+    [
+     "{'node': '24.19.0', 'pnpm': '10.33.4'}"
+    ],
+    {}
+   ],
+   [
+    "step",
+    "source-import",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/receiver.py",
+     "import",
+     "--bundle",
+     "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle",
+     "--destination",
+     "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "--commit",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "--lockfile",
+     "pnpm-lock.yaml"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work",
+    180,
+    false,
+    false
+   ],
+   [
+    "install_loopback_block",
+    [
+     "1234"
+    ],
+    {}
+   ],
+   [
+    "remove_ipc",
+    [],
+    {}
+   ],
+   [
+    "step",
+    "toolchain-install",
+    [
+     "/usr/local/bin/mise",
+     "install"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    900,
+    true,
+    false
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ],
+   [
+    "step",
+    "toolchain-verify",
+    [
+     "/usr/local/bin/mise",
+     "ls",
+     "--current",
+     "--json"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    60,
+    false,
+    false
+   ],
+   [
+    "verify_pins",
+    [
+     "<scratch>/11111111111111111111111111111111/toolchain-verify.log",
+     "{'node': '24.19.0', 'pnpm': '10.33.4'}"
+    ],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "remove",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "step",
+    "install",
+    [
+     "/usr/local/bin/mise",
+     "exec",
+     "--",
+     "pnpm",
+     "install",
+     "--frozen-lockfile",
+     "--ignore-scripts",
+     "--network-concurrency=4"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    600,
+    true,
+    false
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "remove",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env",
+     "600",
+     "excl"
+    ],
+    "00bcc91707b72d61aefe3cdef650290ba8e034a8dc3e92549e99c364f983ee1d"
+   ],
+   [
+    "step",
+    "build-libs",
+    [
+     "/usr/local/bin/mise",
+     "exec",
+     "--",
+     "pnpm",
+     "exec",
+     "turbo",
+     "run",
+     "build",
+     "--filter=./contracts",
+     "--filter=./packages/*",
+     "--output-logs=errors-only"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    900,
+    false,
+    false
+   ],
+   [
+    "step",
+    "dashboard-nuxt-prepare",
+    [
+     "/usr/local/bin/mise",
+     "exec",
+     "--",
+     "pnpm",
+     "--filter",
+     "@argus/dashboard",
+     "run",
+     "postinstall"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    300,
+    false,
+    false
+   ],
+   [
+    "reap_stale_containers",
+    [],
+    {}
+   ],
+   [
+    "bridges-outside",
+    []
+   ],
+   [
+    "inside-run",
+    [
+     "/usr/bin/unshare",
+     "--net",
+     "/usr/bin/python3",
+     "-B",
+     "<scratch>/11111111111111111111111111111111/worker.py",
+     "--inside",
+     "<scratch>/11111111111111111111111111111111"
+    ],
+    {
+     "check": false,
+     "cwd": "/",
+     "env": {
+      "CI": "true",
+      "DESKTOP_CI": "1",
+      "DO_NOT_TRACK": "1",
+      "HOME": "<scratch>/gate/projects/argus/home",
+      "LANG": "C.UTF-8",
+      "LOGNAME": "ci-argus",
+      "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+      "MISE_YES": "1",
+      "NODE_OPTIONS": "--max-old-space-size=6144",
+      "PATH": "/usr/local/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TURBO_CACHE": "local:rw",
+      "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+      "TURBO_DAEMON": "false",
+      "TURBO_TELEMETRY_DISABLED": "1",
+      "USER": "ci-argus"
+     }
+    }
+   ],
+   [
+    "bridges-inside",
+    []
+   ],
+   [
+    "step",
+    "network-proof",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "-c",
+     "# network_proof.py\n"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DESKTOP_CI_PROOF": "{\"tcp\": [], \"http\": [], \"pg_runner\": null}",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    60,
+    false,
+    true
+   ],
+   [
+    "step",
+    "application-checks",
+    [
+     "/bin/bash",
+     "-c",
+     "/usr/local/bin/mise exec -- node packages/test-run-log/src/desktop-phase.ts --pipeline lint && /usr/local/bin/mise exec -- node packages/test-run-log/src/desktop-phase.ts --pipeline typecheck && /usr/local/bin/mise exec -- node packages/test-run-log/src/desktop-phase.ts --pipeline test"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    2400,
+    false,
+    true
+   ],
+   [
+    "step",
+    "source-identity",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "-c",
+     "import json,subprocess,sys;g=['/usr/bin/git','--no-replace-objects','-c','core.fsmonitor=false','rev-parse','--verify'];d={'commit':subprocess.check_output(g+['HEAD'],text=True).strip(),'tree':subprocess.check_output(g+['HEAD^{tree}'],text=True).strip()};assert d=={'commit':sys.argv[1],'tree':sys.argv[2]};print(json.dumps(d))",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "dddddddddddddddddddddddddddddddddddddddd"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    180,
+    false,
+    true
+   ],
+   [
+    "step",
+    "tracked-source-unchanged",
+    [
+     "/usr/bin/git",
+     "diff",
+     "--exit-code",
+     "HEAD",
+     "--"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    180,
+    false,
+    true
+   ],
+   [
+    "bridges-stop",
+    0
+   ],
+   [
+    "bridges-stop",
+    1
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ]
+  ],
+  "files": {
+   "result.json": "{\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 0, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"checks\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"argus\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"build-libs\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"dashboard-nuxt-prepare\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"application-checks\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-identity\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"tracked-source-unchanged\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}",
+   "runtime.json": "{\"exports\": {}, \"http\": [], \"ports\": []}"
+  },
+  "results": [
+   "{\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 0, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"checks\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"argus\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"build-libs\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"dashboard-nuxt-prepare\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"application-checks\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-identity\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"tracked-source-unchanged\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}"
+  ],
+  "root_files": [
+   "application-checks.log",
+   "build-libs.log",
+   "dashboard-nuxt-prepare.log",
+   "install.log",
+   "network-proof.log",
+   "network_proof.py",
+   "receiver.py",
+   "result.json",
+   "runtime.json",
+   "source-identity.log",
+   "source-import.log",
+   "state.json",
+   "toolchain-install.log",
+   "toolchain-verify.log",
+   "tracked-source-unchanged.log"
+  ],
+  "stdout": [
+   "CI_DESKTOP_RESULT: {\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 0, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"checks\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"argus\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"build-libs\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"dashboard-nuxt-prepare\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"application-checks\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-identity\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"tracked-source-unchanged\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}"
+  ]
+ },
+ "argus-example-red": {
+  "events": [
+   [
+    "reset_workspace",
+    [],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "mkdirs",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle/manifest.json",
+     "600",
+     "excl"
+    ],
+    "26f05c45b7ef53df56bf81f1debed5ad682605a57e8ae67d1e32883ac78cd583"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle/source.pack",
+     "600",
+     "excl"
+    ],
+    "4e03c5e500d33132d9bda1452f82e2258acfa7ff8e45146796010a89f34cd081"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/receiver.py",
+     "600",
+     "excl"
+    ],
+    "71f182dd5123f365d6e0d28568551d48dc5ed0b48e09a4d0c1c255dfd853feb5"
+   ],
+   [
+    "write_pins",
+    [
+     "{'node': '24.19.0', 'pnpm': '10.33.4'}"
+    ],
+    {}
+   ],
+   [
+    "step",
+    "source-import",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/receiver.py",
+     "import",
+     "--bundle",
+     "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle",
+     "--destination",
+     "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "--commit",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "--lockfile",
+     "pnpm-lock.yaml"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work",
+    180,
+    false,
+    false
+   ],
+   [
+    "install_loopback_block",
+    [
+     "1234"
+    ],
+    {}
+   ],
+   [
+    "remove_ipc",
+    [],
+    {}
+   ],
+   [
+    "step",
+    "toolchain-install",
+    [
+     "/usr/local/bin/mise",
+     "install"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    900,
+    true,
+    false
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ],
+   [
+    "step",
+    "toolchain-verify",
+    [
+     "/usr/local/bin/mise",
+     "ls",
+     "--current",
+     "--json"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    60,
+    false,
+    false
+   ],
+   [
+    "verify_pins",
+    [
+     "<scratch>/11111111111111111111111111111111/toolchain-verify.log",
+     "{'node': '24.19.0', 'pnpm': '10.33.4'}"
+    ],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "remove",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "step",
+    "install",
+    [
+     "/usr/local/bin/mise",
+     "exec",
+     "--",
+     "pnpm",
+     "install",
+     "--frozen-lockfile",
+     "--ignore-scripts",
+     "--network-concurrency=4"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    600,
+    true,
+    false
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "remove",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env",
+     "600",
+     "excl"
+    ],
+    "00bcc91707b72d61aefe3cdef650290ba8e034a8dc3e92549e99c364f983ee1d"
+   ],
+   [
+    "step",
+    "build-libs",
+    [
+     "/usr/local/bin/mise",
+     "exec",
+     "--",
+     "pnpm",
+     "exec",
+     "turbo",
+     "run",
+     "build",
+     "--filter=./contracts",
+     "--filter=./packages/*",
+     "--output-logs=errors-only"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    900,
+    false,
+    false
+   ],
+   [
+    "step",
+    "dashboard-nuxt-prepare",
+    [
+     "/usr/local/bin/mise",
+     "exec",
+     "--",
+     "pnpm",
+     "--filter",
+     "@argus/dashboard",
+     "run",
+     "postinstall"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    300,
+    false,
+    false
+   ],
+   [
+    "reap_stale_containers",
+    [],
+    {}
+   ],
+   [
+    "bridges-outside",
+    []
+   ],
+   [
+    "inside-run",
+    [
+     "/usr/bin/unshare",
+     "--net",
+     "/usr/bin/python3",
+     "-B",
+     "<scratch>/11111111111111111111111111111111/worker.py",
+     "--inside",
+     "<scratch>/11111111111111111111111111111111"
+    ],
+    {
+     "check": false,
+     "cwd": "/",
+     "env": {
+      "CI": "true",
+      "DESKTOP_CI": "1",
+      "DO_NOT_TRACK": "1",
+      "HOME": "<scratch>/gate/projects/argus/home",
+      "LANG": "C.UTF-8",
+      "LOGNAME": "ci-argus",
+      "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+      "MISE_YES": "1",
+      "NODE_OPTIONS": "--max-old-space-size=6144",
+      "PATH": "/usr/local/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TURBO_CACHE": "local:rw",
+      "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+      "TURBO_DAEMON": "false",
+      "TURBO_TELEMETRY_DISABLED": "1",
+      "USER": "ci-argus"
+     }
+    }
+   ],
+   [
+    "bridges-inside",
+    []
+   ],
+   [
+    "step",
+    "network-proof",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "-c",
+     "# network_proof.py\n"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DESKTOP_CI_PROOF": "{\"tcp\": [], \"http\": [], \"pg_runner\": null}",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    60,
+    false,
+    true
+   ],
+   [
+    "step",
+    "application-checks",
+    [
+     "/bin/bash",
+     "-c",
+     "/usr/local/bin/mise exec -- node packages/test-run-log/src/desktop-phase.ts --pipeline lint && /usr/local/bin/mise exec -- node packages/test-run-log/src/desktop-phase.ts --pipeline typecheck && /usr/local/bin/mise exec -- node packages/test-run-log/src/desktop-phase.ts --pipeline test"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    2400,
+    false,
+    true
+   ],
+   [
+    "bridges-stop",
+    0
+   ],
+   [
+    "bridges-stop",
+    1
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ]
+  ],
+  "files": {
+   "result.json": "{\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 1, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"checks\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"argus\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"build-libs\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"dashboard-nuxt-prepare\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 1, \"name\": \"application-checks\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}",
+   "runtime.json": "{\"exports\": {}, \"http\": [], \"ports\": []}"
+  },
+  "results": [
+   "{\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 1, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"checks\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"argus\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"build-libs\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"dashboard-nuxt-prepare\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 1, \"name\": \"application-checks\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}"
+  ],
+  "root_files": [
+   "application-checks.log",
+   "build-libs.log",
+   "dashboard-nuxt-prepare.log",
+   "install.log",
+   "network-proof.log",
+   "network_proof.py",
+   "receiver.py",
+   "result.json",
+   "runtime.json",
+   "source-import.log",
+   "state.json",
+   "toolchain-install.log",
+   "toolchain-verify.log"
+  ],
+  "stdout": [
+   "CI_DESKTOP_RESULT: {\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 1, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"checks\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"argus\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"build-libs\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"dashboard-nuxt-prepare\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 1, \"name\": \"application-checks\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}"
+  ]
+ },
+ "argus-example-warm": {
+  "events": [
+   [
+    "reset_workspace",
+    [],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "mkdirs",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle/manifest.json",
+     "600",
+     "excl"
+    ],
+    "26f05c45b7ef53df56bf81f1debed5ad682605a57e8ae67d1e32883ac78cd583"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle/source.pack",
+     "600",
+     "excl"
+    ],
+    "4e03c5e500d33132d9bda1452f82e2258acfa7ff8e45146796010a89f34cd081"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/receiver.py",
+     "600",
+     "excl"
+    ],
+    "71f182dd5123f365d6e0d28568551d48dc5ed0b48e09a4d0c1c255dfd853feb5"
+   ],
+   [
+    "write_pins",
+    [
+     "{'node': '24.19.0', 'pnpm': '10.33.4'}"
+    ],
+    {}
+   ],
+   [
+    "step",
+    "source-import",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/receiver.py",
+     "import",
+     "--bundle",
+     "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle",
+     "--destination",
+     "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "--commit",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "--lockfile",
+     "pnpm-lock.yaml"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work",
+    180,
+    false,
+    false
+   ],
+   [
+    "install_loopback_block",
+    [
+     "1234"
+    ],
+    {}
+   ],
+   [
+    "remove_ipc",
+    [],
+    {}
+   ],
+   [
+    "step",
+    "toolchain-install",
+    [
+     "/usr/local/bin/mise",
+     "install"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    900,
+    true,
+    false
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ],
+   [
+    "step",
+    "toolchain-verify",
+    [
+     "/usr/local/bin/mise",
+     "ls",
+     "--current",
+     "--json"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    60,
+    false,
+    false
+   ],
+   [
+    "verify_pins",
+    [
+     "<scratch>/11111111111111111111111111111111/toolchain-verify.log",
+     "{'node': '24.19.0', 'pnpm': '10.33.4'}"
+    ],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "remove",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "step",
+    "install",
+    [
+     "/usr/local/bin/mise",
+     "exec",
+     "--",
+     "pnpm",
+     "install",
+     "--frozen-lockfile",
+     "--ignore-scripts",
+     "--network-concurrency=4"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    600,
+    true,
+    false
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "remove",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env",
+     "600",
+     "excl"
+    ],
+    "00bcc91707b72d61aefe3cdef650290ba8e034a8dc3e92549e99c364f983ee1d"
+   ],
+   [
+    "step",
+    "build-libs",
+    [
+     "/usr/local/bin/mise",
+     "exec",
+     "--",
+     "pnpm",
+     "exec",
+     "turbo",
+     "run",
+     "build",
+     "--filter=./contracts",
+     "--filter=./packages/*",
+     "--output-logs=errors-only"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    900,
+    false,
+    false
+   ],
+   [
+    "step",
+    "dashboard-nuxt-prepare",
+    [
+     "/usr/local/bin/mise",
+     "exec",
+     "--",
+     "pnpm",
+     "--filter",
+     "@argus/dashboard",
+     "run",
+     "postinstall"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    300,
+    false,
+    false
+   ],
+   [
+    "reap_stale_containers",
+    [],
+    {}
+   ],
+   [
+    "bridges-outside",
+    []
+   ],
+   [
+    "inside-run",
+    [
+     "/usr/bin/unshare",
+     "--net",
+     "/usr/bin/python3",
+     "-B",
+     "<scratch>/11111111111111111111111111111111/worker.py",
+     "--inside",
+     "<scratch>/11111111111111111111111111111111"
+    ],
+    {
+     "check": false,
+     "cwd": "/",
+     "env": {
+      "CI": "true",
+      "DESKTOP_CI": "1",
+      "DO_NOT_TRACK": "1",
+      "HOME": "<scratch>/gate/projects/argus/home",
+      "LANG": "C.UTF-8",
+      "LOGNAME": "ci-argus",
+      "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+      "MISE_YES": "1",
+      "NODE_OPTIONS": "--max-old-space-size=6144",
+      "PATH": "/usr/local/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TURBO_CACHE": "local:rw",
+      "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+      "TURBO_DAEMON": "false",
+      "TURBO_TELEMETRY_DISABLED": "1",
+      "USER": "ci-argus"
+     }
+    }
+   ],
+   [
+    "bridges-inside",
+    []
+   ],
+   [
+    "step",
+    "network-proof",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "-c",
+     "# network_proof.py\n"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DESKTOP_CI_PROOF": "{\"tcp\": [], \"http\": [], \"pg_runner\": null}",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    60,
+    false,
+    true
+   ],
+   [
+    "step",
+    "application-checks",
+    [
+     "/bin/bash",
+     "-c",
+     "status=0; /usr/local/bin/mise exec -- node packages/test-run-log/src/desktop-phase.ts --all lint || status=1; /usr/local/bin/mise exec -- node packages/test-run-log/src/desktop-phase.ts --all typecheck || status=1; /usr/local/bin/mise exec -- node packages/test-run-log/src/desktop-phase.ts --all test || status=1; exit \"$status\""
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    2400,
+    false,
+    true
+   ],
+   [
+    "step",
+    "source-identity",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "-c",
+     "import json,subprocess,sys;g=['/usr/bin/git','--no-replace-objects','-c','core.fsmonitor=false','rev-parse','--verify'];d={'commit':subprocess.check_output(g+['HEAD'],text=True).strip(),'tree':subprocess.check_output(g+['HEAD^{tree}'],text=True).strip()};assert d=={'commit':sys.argv[1],'tree':sys.argv[2]};print(json.dumps(d))",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "dddddddddddddddddddddddddddddddddddddddd"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    180,
+    false,
+    true
+   ],
+   [
+    "step",
+    "tracked-source-unchanged",
+    [
+     "/usr/bin/git",
+     "diff",
+     "--exit-code",
+     "HEAD",
+     "--"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    180,
+    false,
+    true
+   ],
+   [
+    "bridges-stop",
+    0
+   ],
+   [
+    "bridges-stop",
+    1
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ]
+  ],
+  "files": {
+   "result.json": "{\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 0, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"warm\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"argus\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"build-libs\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"dashboard-nuxt-prepare\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"application-checks\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-identity\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"tracked-source-unchanged\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}",
+   "runtime.json": "{\"exports\": {}, \"http\": [], \"ports\": []}"
+  },
+  "results": [
+   "{\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 0, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"warm\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"argus\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"build-libs\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"dashboard-nuxt-prepare\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"application-checks\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-identity\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"tracked-source-unchanged\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}"
+  ],
+  "root_files": [
+   "application-checks.log",
+   "build-libs.log",
+   "dashboard-nuxt-prepare.log",
+   "install.log",
+   "network-proof.log",
+   "network_proof.py",
+   "receiver.py",
+   "result.json",
+   "runtime.json",
+   "source-identity.log",
+   "source-import.log",
+   "state.json",
+   "toolchain-install.log",
+   "toolchain-verify.log",
+   "tracked-source-unchanged.log"
+  ],
+  "stdout": [
+   "CI_DESKTOP_RESULT: {\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 0, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"warm\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"argus\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"build-libs\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"dashboard-nuxt-prepare\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"application-checks\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-identity\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"tracked-source-unchanged\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}"
+  ]
+ },
+ "argus-real-green": {
+  "events": [
+   [
+    "reset_workspace",
+    [],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "mkdirs",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle/manifest.json",
+     "600",
+     "excl"
+    ],
+    "26f05c45b7ef53df56bf81f1debed5ad682605a57e8ae67d1e32883ac78cd583"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle/source.pack",
+     "600",
+     "excl"
+    ],
+    "4e03c5e500d33132d9bda1452f82e2258acfa7ff8e45146796010a89f34cd081"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/receiver.py",
+     "600",
+     "excl"
+    ],
+    "71f182dd5123f365d6e0d28568551d48dc5ed0b48e09a4d0c1c255dfd853feb5"
+   ],
+   [
+    "write_pins",
+    [
+     "{'node': '24.19.0', 'pnpm': '10.33.4'}"
+    ],
+    {}
+   ],
+   [
+    "step",
+    "source-import",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/receiver.py",
+     "import",
+     "--bundle",
+     "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle",
+     "--destination",
+     "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "--commit",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "--lockfile",
+     "pnpm-lock.yaml"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work",
+    180,
+    false,
+    false
+   ],
+   [
+    "install_loopback_block",
+    [
+     "1234"
+    ],
+    {}
+   ],
+   [
+    "remove_ipc",
+    [],
+    {}
+   ],
+   [
+    "step",
+    "toolchain-install",
+    [
+     "/usr/local/bin/mise",
+     "install"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    900,
+    true,
+    false
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ],
+   [
+    "step",
+    "toolchain-verify",
+    [
+     "/usr/local/bin/mise",
+     "ls",
+     "--current",
+     "--json"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    60,
+    false,
+    false
+   ],
+   [
+    "verify_pins",
+    [
+     "<scratch>/11111111111111111111111111111111/toolchain-verify.log",
+     "{'node': '24.19.0', 'pnpm': '10.33.4'}"
+    ],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "remove",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "step",
+    "install",
+    [
+     "/usr/local/bin/mise",
+     "exec",
+     "--",
+     "pnpm",
+     "install",
+     "--frozen-lockfile",
+     "--ignore-scripts",
+     "--network-concurrency=4"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    600,
+    true,
+    false
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "remove",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env",
+     "600",
+     "excl"
+    ],
+    "00bcc91707b72d61aefe3cdef650290ba8e034a8dc3e92549e99c364f983ee1d"
+   ],
+   [
+    "step",
+    "build-libs",
+    [
+     "/usr/local/bin/mise",
+     "exec",
+     "--",
+     "pnpm",
+     "exec",
+     "turbo",
+     "run",
+     "build",
+     "--filter=./contracts",
+     "--filter=./packages/*",
+     "--output-logs=errors-only"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    900,
+    false,
+    false
+   ],
+   [
+    "step",
+    "dashboard-nuxt-prepare",
+    [
+     "/usr/local/bin/mise",
+     "exec",
+     "--",
+     "pnpm",
+     "--filter",
+     "@argus/dashboard",
+     "run",
+     "postinstall"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    300,
+    false,
+    false
+   ],
+   [
+    "reap_stale_containers",
+    [],
+    {}
+   ],
+   [
+    "bridges-outside",
+    []
+   ],
+   [
+    "inside-run",
+    [
+     "/usr/bin/unshare",
+     "--net",
+     "/usr/bin/python3",
+     "-B",
+     "<scratch>/11111111111111111111111111111111/worker.py",
+     "--inside",
+     "<scratch>/11111111111111111111111111111111"
+    ],
+    {
+     "check": false,
+     "cwd": "/",
+     "env": {
+      "CI": "true",
+      "DESKTOP_CI": "1",
+      "DO_NOT_TRACK": "1",
+      "HOME": "<scratch>/gate/projects/argus/home",
+      "LANG": "C.UTF-8",
+      "LOGNAME": "ci-argus",
+      "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+      "MISE_YES": "1",
+      "NODE_OPTIONS": "--max-old-space-size=6144",
+      "PATH": "/usr/local/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TURBO_CACHE": "local:rw",
+      "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+      "TURBO_DAEMON": "false",
+      "TURBO_TELEMETRY_DISABLED": "1",
+      "USER": "ci-argus"
+     }
+    }
+   ],
+   [
+    "bridges-inside",
+    []
+   ],
+   [
+    "step",
+    "network-proof",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "-c",
+     "# network_proof.py\n"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DESKTOP_CI_PROOF": "{\"tcp\": [], \"http\": [], \"pg_runner\": null}",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    60,
+    false,
+    true
+   ],
+   [
+    "step",
+    "application-checks",
+    [
+     "/bin/bash",
+     "-c",
+     "/usr/local/bin/mise exec -- node packages/test-run-log/src/desktop-phase.ts --pipeline lint && /usr/local/bin/mise exec -- node packages/test-run-log/src/desktop-phase.ts --pipeline typecheck && /usr/local/bin/mise exec -- node packages/test-run-log/src/desktop-phase.ts --pipeline test"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    2400,
+    false,
+    true
+   ],
+   [
+    "step",
+    "source-identity",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "-c",
+     "import json,subprocess,sys;g=['/usr/bin/git','--no-replace-objects','-c','core.fsmonitor=false','rev-parse','--verify'];d={'commit':subprocess.check_output(g+['HEAD'],text=True).strip(),'tree':subprocess.check_output(g+['HEAD^{tree}'],text=True).strip()};assert d=={'commit':sys.argv[1],'tree':sys.argv[2]};print(json.dumps(d))",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "dddddddddddddddddddddddddddddddddddddddd"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    180,
+    false,
+    true
+   ],
+   [
+    "step",
+    "tracked-source-unchanged",
+    [
+     "/usr/bin/git",
+     "diff",
+     "--exit-code",
+     "HEAD",
+     "--"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    180,
+    false,
+    true
+   ],
+   [
+    "bridges-stop",
+    0
+   ],
+   [
+    "bridges-stop",
+    1
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ]
+  ],
+  "files": {
+   "result.json": "{\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 0, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"checks\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"argus\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"build-libs\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"dashboard-nuxt-prepare\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"application-checks\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-identity\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"tracked-source-unchanged\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}",
+   "runtime.json": "{\"exports\": {}, \"http\": [], \"ports\": []}"
+  },
+  "results": [
+   "{\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 0, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"checks\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"argus\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"build-libs\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"dashboard-nuxt-prepare\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"application-checks\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-identity\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"tracked-source-unchanged\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}"
+  ],
+  "root_files": [
+   "application-checks.log",
+   "build-libs.log",
+   "dashboard-nuxt-prepare.log",
+   "install.log",
+   "network-proof.log",
+   "network_proof.py",
+   "receiver.py",
+   "result.json",
+   "runtime.json",
+   "source-identity.log",
+   "source-import.log",
+   "state.json",
+   "toolchain-install.log",
+   "toolchain-verify.log",
+   "tracked-source-unchanged.log"
+  ],
+  "stdout": [
+   "CI_DESKTOP_RESULT: {\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 0, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"checks\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"argus\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"build-libs\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"dashboard-nuxt-prepare\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"application-checks\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-identity\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"tracked-source-unchanged\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}"
+  ]
+ },
+ "argus-real-red": {
+  "events": [
+   [
+    "reset_workspace",
+    [],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "mkdirs",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle/manifest.json",
+     "600",
+     "excl"
+    ],
+    "26f05c45b7ef53df56bf81f1debed5ad682605a57e8ae67d1e32883ac78cd583"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle/source.pack",
+     "600",
+     "excl"
+    ],
+    "4e03c5e500d33132d9bda1452f82e2258acfa7ff8e45146796010a89f34cd081"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/receiver.py",
+     "600",
+     "excl"
+    ],
+    "71f182dd5123f365d6e0d28568551d48dc5ed0b48e09a4d0c1c255dfd853feb5"
+   ],
+   [
+    "write_pins",
+    [
+     "{'node': '24.19.0', 'pnpm': '10.33.4'}"
+    ],
+    {}
+   ],
+   [
+    "step",
+    "source-import",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/receiver.py",
+     "import",
+     "--bundle",
+     "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle",
+     "--destination",
+     "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "--commit",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "--lockfile",
+     "pnpm-lock.yaml"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work",
+    180,
+    false,
+    false
+   ],
+   [
+    "install_loopback_block",
+    [
+     "1234"
+    ],
+    {}
+   ],
+   [
+    "remove_ipc",
+    [],
+    {}
+   ],
+   [
+    "step",
+    "toolchain-install",
+    [
+     "/usr/local/bin/mise",
+     "install"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    900,
+    true,
+    false
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ],
+   [
+    "step",
+    "toolchain-verify",
+    [
+     "/usr/local/bin/mise",
+     "ls",
+     "--current",
+     "--json"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    60,
+    false,
+    false
+   ],
+   [
+    "verify_pins",
+    [
+     "<scratch>/11111111111111111111111111111111/toolchain-verify.log",
+     "{'node': '24.19.0', 'pnpm': '10.33.4'}"
+    ],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "remove",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "step",
+    "install",
+    [
+     "/usr/local/bin/mise",
+     "exec",
+     "--",
+     "pnpm",
+     "install",
+     "--frozen-lockfile",
+     "--ignore-scripts",
+     "--network-concurrency=4"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    600,
+    true,
+    false
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "remove",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env",
+     "600",
+     "excl"
+    ],
+    "00bcc91707b72d61aefe3cdef650290ba8e034a8dc3e92549e99c364f983ee1d"
+   ],
+   [
+    "step",
+    "build-libs",
+    [
+     "/usr/local/bin/mise",
+     "exec",
+     "--",
+     "pnpm",
+     "exec",
+     "turbo",
+     "run",
+     "build",
+     "--filter=./contracts",
+     "--filter=./packages/*",
+     "--output-logs=errors-only"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    900,
+    false,
+    false
+   ],
+   [
+    "step",
+    "dashboard-nuxt-prepare",
+    [
+     "/usr/local/bin/mise",
+     "exec",
+     "--",
+     "pnpm",
+     "--filter",
+     "@argus/dashboard",
+     "run",
+     "postinstall"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    300,
+    false,
+    false
+   ],
+   [
+    "reap_stale_containers",
+    [],
+    {}
+   ],
+   [
+    "bridges-outside",
+    []
+   ],
+   [
+    "inside-run",
+    [
+     "/usr/bin/unshare",
+     "--net",
+     "/usr/bin/python3",
+     "-B",
+     "<scratch>/11111111111111111111111111111111/worker.py",
+     "--inside",
+     "<scratch>/11111111111111111111111111111111"
+    ],
+    {
+     "check": false,
+     "cwd": "/",
+     "env": {
+      "CI": "true",
+      "DESKTOP_CI": "1",
+      "DO_NOT_TRACK": "1",
+      "HOME": "<scratch>/gate/projects/argus/home",
+      "LANG": "C.UTF-8",
+      "LOGNAME": "ci-argus",
+      "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+      "MISE_YES": "1",
+      "NODE_OPTIONS": "--max-old-space-size=6144",
+      "PATH": "/usr/local/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TURBO_CACHE": "local:rw",
+      "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+      "TURBO_DAEMON": "false",
+      "TURBO_TELEMETRY_DISABLED": "1",
+      "USER": "ci-argus"
+     }
+    }
+   ],
+   [
+    "bridges-inside",
+    []
+   ],
+   [
+    "step",
+    "network-proof",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "-c",
+     "# network_proof.py\n"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DESKTOP_CI_PROOF": "{\"tcp\": [], \"http\": [], \"pg_runner\": null}",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    60,
+    false,
+    true
+   ],
+   [
+    "step",
+    "application-checks",
+    [
+     "/bin/bash",
+     "-c",
+     "/usr/local/bin/mise exec -- node packages/test-run-log/src/desktop-phase.ts --pipeline lint && /usr/local/bin/mise exec -- node packages/test-run-log/src/desktop-phase.ts --pipeline typecheck && /usr/local/bin/mise exec -- node packages/test-run-log/src/desktop-phase.ts --pipeline test"
+    ],
+    {
+     "ARGUS_TEST_POSTGRES_BIN": "/usr/lib/postgresql/18/bin",
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/argus/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-argus",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-argus"
+    },
+    "<scratch>/gate/projects/argus/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    2400,
+    false,
+    true
+   ],
+   [
+    "bridges-stop",
+    0
+   ],
+   [
+    "bridges-stop",
+    1
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ]
+  ],
+  "files": {
+   "result.json": "{\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 1, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"checks\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"argus\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"build-libs\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"dashboard-nuxt-prepare\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 1, \"name\": \"application-checks\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}",
+   "runtime.json": "{\"exports\": {}, \"http\": [], \"ports\": []}"
+  },
+  "results": [
+   "{\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 1, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"checks\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"argus\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"build-libs\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"dashboard-nuxt-prepare\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 1, \"name\": \"application-checks\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}"
+  ],
+  "root_files": [
+   "application-checks.log",
+   "build-libs.log",
+   "dashboard-nuxt-prepare.log",
+   "install.log",
+   "network-proof.log",
+   "network_proof.py",
+   "receiver.py",
+   "result.json",
+   "runtime.json",
+   "source-import.log",
+   "state.json",
+   "toolchain-install.log",
+   "toolchain-verify.log"
+  ],
+  "stdout": [
+   "CI_DESKTOP_RESULT: {\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 1, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"checks\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"argus\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"build-libs\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"dashboard-nuxt-prepare\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 1, \"name\": \"application-checks\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}"
+  ]
+ },
+ "preflight-census-bisect": {
+  "events": [
+   [
+    "reset_workspace",
+    [],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "mkdirs",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle/manifest.json",
+     "600",
+     "excl"
+    ],
+    "26f05c45b7ef53df56bf81f1debed5ad682605a57e8ae67d1e32883ac78cd583"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle/source.pack",
+     "600",
+     "excl"
+    ],
+    "4e03c5e500d33132d9bda1452f82e2258acfa7ff8e45146796010a89f34cd081"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/receiver.py",
+     "600",
+     "excl"
+    ],
+    "71f182dd5123f365d6e0d28568551d48dc5ed0b48e09a4d0c1c255dfd853feb5"
+   ],
+   [
+    "write_pins",
+    [
+     "{'node': '24.19.0'}"
+    ],
+    {}
+   ],
+   [
+    "step",
+    "source-import",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/receiver.py",
+     "import",
+     "--bundle",
+     "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle",
+     "--destination",
+     "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "--commit",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "--lockfile",
+     "pnpm-lock.yaml"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work",
+    180,
+    false,
+    false
+   ],
+   [
+    "install_loopback_block",
+    [
+     "1234"
+    ],
+    {}
+   ],
+   [
+    "remove_ipc",
+    [],
+    {}
+   ],
+   [
+    "step",
+    "toolchain-install",
+    [
+     "/usr/local/bin/mise",
+     "install"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    900,
+    true,
+    false
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ],
+   [
+    "step",
+    "toolchain-verify",
+    [
+     "/usr/local/bin/mise",
+     "ls",
+     "--current",
+     "--json"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    60,
+    false,
+    false
+   ],
+   [
+    "verify_pins",
+    [
+     "<scratch>/11111111111111111111111111111111/toolchain-verify.log",
+     "{'node': '24.19.0'}"
+    ],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "remove",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "step",
+    "install",
+    [
+     "/usr/local/bin/mise",
+     "exec",
+     "--",
+     "pnpm",
+     "install"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    180,
+    true,
+    false
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "remove",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env",
+     "600",
+     "excl"
+    ],
+    "2d867e182db9715a801a826e508795c3c3c7a630984b8a768cdc14e31159160f"
+   ],
+   [
+    "reap_stale_containers",
+    [],
+    {}
+   ],
+   [
+    "bridges-outside",
+    []
+   ],
+   [
+    "inside-run",
+    [
+     "/usr/bin/unshare",
+     "--net",
+     "/usr/bin/python3",
+     "-B",
+     "<scratch>/11111111111111111111111111111111/worker.py",
+     "--inside",
+     "<scratch>/11111111111111111111111111111111"
+    ],
+    {
+     "check": false,
+     "cwd": "/",
+     "env": {
+      "CI": "true",
+      "DESKTOP_CI": "1",
+      "DO_NOT_TRACK": "1",
+      "HOME": "<scratch>/gate/projects/demo/home",
+      "LANG": "C.UTF-8",
+      "LOGNAME": "ci-demo",
+      "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+      "MISE_YES": "1",
+      "NODE_OPTIONS": "--max-old-space-size=6144",
+      "PATH": "/usr/local/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TURBO_CACHE": "local:rw",
+      "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+      "TURBO_DAEMON": "false",
+      "TURBO_TELEMETRY_DISABLED": "1",
+      "USER": "ci-demo"
+     }
+    }
+   ],
+   [
+    "bridges-inside",
+    []
+   ],
+   [
+    "step",
+    "network-proof",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "-c",
+     "# network_proof.py\n"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DESKTOP_CI_PROOF": "{\"tcp\": [], \"http\": [], \"pg_runner\": null}",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    60,
+    false,
+    true
+   ],
+   [
+    "step",
+    "task-run",
+    [
+     "/usr/local/bin/mise",
+     "exec",
+     "--",
+     "pnpm",
+     "exec",
+     "turbo",
+     "run",
+     "test",
+     "--filter=@s/web"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    780,
+    false,
+    true
+   ],
+   [
+    "step",
+    "source-identity",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "-c",
+     "import json,subprocess,sys;g=['/usr/bin/git','--no-replace-objects','-c','core.fsmonitor=false','rev-parse','--verify'];d={'commit':subprocess.check_output(g+['HEAD'],text=True).strip(),'tree':subprocess.check_output(g+['HEAD^{tree}'],text=True).strip()};assert d=={'commit':sys.argv[1],'tree':sys.argv[2]};print(json.dumps(d))",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "dddddddddddddddddddddddddddddddddddddddd"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    180,
+    false,
+    true
+   ],
+   [
+    "step",
+    "tracked-source-unchanged",
+    [
+     "/usr/bin/git",
+     "diff",
+     "--exit-code",
+     "HEAD",
+     "--"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    180,
+    false,
+    true
+   ],
+   [
+    "bridges-stop",
+    0
+   ],
+   [
+    "bridges-stop",
+    1
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ]
+  ],
+  "files": {
+   "result.json": "{\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 0, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": null, \"report_counts\": null, \"reports\": null, \"test_s\": null, \"tests_failed\": null, \"tests_passed\": null, \"tests_pending\": null, \"typecheck_s\": null}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"bisect\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"demo\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"task-run\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-identity\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"tracked-source-unchanged\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}",
+   "runtime.json": "{\"exports\": {}, \"http\": [], \"ports\": []}"
+  },
+  "results": [
+   "{\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 0, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": null, \"report_counts\": null, \"reports\": null, \"test_s\": null, \"tests_failed\": null, \"tests_passed\": null, \"tests_pending\": null, \"typecheck_s\": null}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"bisect\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"demo\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"task-run\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-identity\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"tracked-source-unchanged\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}"
+  ],
+  "root_files": [
+   "install.log",
+   "network-proof.log",
+   "network_proof.py",
+   "receiver.py",
+   "result.json",
+   "runtime.json",
+   "source-identity.log",
+   "source-import.log",
+   "state.json",
+   "task-run.log",
+   "toolchain-install.log",
+   "toolchain-verify.log",
+   "tracked-source-unchanged.log"
+  ],
+  "stdout": [
+   "CI_DESKTOP_RESULT: {\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 0, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": null, \"report_counts\": null, \"reports\": null, \"test_s\": null, \"tests_failed\": null, \"tests_passed\": null, \"tests_pending\": null, \"typecheck_s\": null}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"bisect\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"demo\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"task-run\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-identity\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"tracked-source-unchanged\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}"
+  ]
+ },
+ "preflight-census-green": {
+  "events": [
+   [
+    "reset_workspace",
+    [],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "mkdirs",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle/manifest.json",
+     "600",
+     "excl"
+    ],
+    "26f05c45b7ef53df56bf81f1debed5ad682605a57e8ae67d1e32883ac78cd583"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle/source.pack",
+     "600",
+     "excl"
+    ],
+    "4e03c5e500d33132d9bda1452f82e2258acfa7ff8e45146796010a89f34cd081"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/receiver.py",
+     "600",
+     "excl"
+    ],
+    "71f182dd5123f365d6e0d28568551d48dc5ed0b48e09a4d0c1c255dfd853feb5"
+   ],
+   [
+    "write_pins",
+    [
+     "{'node': '24.19.0'}"
+    ],
+    {}
+   ],
+   [
+    "step",
+    "source-import",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/receiver.py",
+     "import",
+     "--bundle",
+     "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle",
+     "--destination",
+     "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "--commit",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "--lockfile",
+     "pnpm-lock.yaml"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work",
+    180,
+    false,
+    false
+   ],
+   [
+    "install_loopback_block",
+    [
+     "1234"
+    ],
+    {}
+   ],
+   [
+    "remove_ipc",
+    [],
+    {}
+   ],
+   [
+    "step",
+    "toolchain-install",
+    [
+     "/usr/local/bin/mise",
+     "install"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    900,
+    true,
+    false
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ],
+   [
+    "step",
+    "toolchain-verify",
+    [
+     "/usr/local/bin/mise",
+     "ls",
+     "--current",
+     "--json"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    60,
+    false,
+    false
+   ],
+   [
+    "verify_pins",
+    [
+     "<scratch>/11111111111111111111111111111111/toolchain-verify.log",
+     "{'node': '24.19.0'}"
+    ],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "remove",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "step",
+    "install",
+    [
+     "/usr/local/bin/mise",
+     "exec",
+     "--",
+     "pnpm",
+     "install"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    180,
+    true,
+    false
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "remove",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env",
+     "600",
+     "excl"
+    ],
+    "2d867e182db9715a801a826e508795c3c3c7a630984b8a768cdc14e31159160f"
+   ],
+   [
+    "reap_stale_containers",
+    [],
+    {}
+   ],
+   [
+    "bridges-outside",
+    []
+   ],
+   [
+    "inside-run",
+    [
+     "/usr/bin/unshare",
+     "--net",
+     "/usr/bin/python3",
+     "-B",
+     "<scratch>/11111111111111111111111111111111/worker.py",
+     "--inside",
+     "<scratch>/11111111111111111111111111111111"
+    ],
+    {
+     "check": false,
+     "cwd": "/",
+     "env": {
+      "CI": "true",
+      "DESKTOP_CI": "1",
+      "DO_NOT_TRACK": "1",
+      "HOME": "<scratch>/gate/projects/demo/home",
+      "LANG": "C.UTF-8",
+      "LOGNAME": "ci-demo",
+      "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+      "MISE_YES": "1",
+      "NODE_OPTIONS": "--max-old-space-size=6144",
+      "PATH": "/usr/local/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TURBO_CACHE": "local:rw",
+      "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+      "TURBO_DAEMON": "false",
+      "TURBO_TELEMETRY_DISABLED": "1",
+      "USER": "ci-demo"
+     }
+    }
+   ],
+   [
+    "bridges-inside",
+    []
+   ],
+   [
+    "step",
+    "network-proof",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "-c",
+     "# network_proof.py\n"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DESKTOP_CI_PROOF": "{\"tcp\": [], \"http\": [], \"pg_runner\": null}",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    60,
+    false,
+    true
+   ],
+   [
+    "step",
+    "application-checks",
+    [
+     "/bin/bash",
+     "-c",
+     "/usr/local/bin/mise exec -- bash scripts/preflight.sh --no-build --lint-only && /usr/local/bin/mise exec -- bash scripts/preflight.sh --no-build --typecheck-only && /usr/local/bin/mise exec -- bash scripts/preflight.sh --no-build --test-only"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    1080,
+    false,
+    true
+   ],
+   [
+    "step",
+    "source-identity",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "-c",
+     "import json,subprocess,sys;g=['/usr/bin/git','--no-replace-objects','-c','core.fsmonitor=false','rev-parse','--verify'];d={'commit':subprocess.check_output(g+['HEAD'],text=True).strip(),'tree':subprocess.check_output(g+['HEAD^{tree}'],text=True).strip()};assert d=={'commit':sys.argv[1],'tree':sys.argv[2]};print(json.dumps(d))",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "dddddddddddddddddddddddddddddddddddddddd"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    180,
+    false,
+    true
+   ],
+   [
+    "step",
+    "tracked-source-unchanged",
+    [
+     "/usr/bin/git",
+     "diff",
+     "--exit-code",
+     "HEAD",
+     "--"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    180,
+    false,
+    true
+   ],
+   [
+    "bridges-stop",
+    0
+   ],
+   [
+    "bridges-stop",
+    1
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ]
+  ],
+  "files": {
+   "result.json": "{\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 0, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"checks\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"demo\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"application-checks\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-identity\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"tracked-source-unchanged\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}",
+   "runtime.json": "{\"exports\": {}, \"http\": [], \"ports\": []}"
+  },
+  "results": [
+   "{\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 0, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"checks\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"demo\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"application-checks\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-identity\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"tracked-source-unchanged\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}"
+  ],
+  "root_files": [
+   "application-checks.log",
+   "install.log",
+   "network-proof.log",
+   "network_proof.py",
+   "receiver.py",
+   "result.json",
+   "runtime.json",
+   "source-identity.log",
+   "source-import.log",
+   "state.json",
+   "toolchain-install.log",
+   "toolchain-verify.log",
+   "tracked-source-unchanged.log"
+  ],
+  "stdout": [
+   "CI_DESKTOP_RESULT: {\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 0, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"checks\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"demo\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"application-checks\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-identity\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"tracked-source-unchanged\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}"
+  ]
+ },
+ "preflight-census-red": {
+  "events": [
+   [
+    "reset_workspace",
+    [],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "mkdirs",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle/manifest.json",
+     "600",
+     "excl"
+    ],
+    "26f05c45b7ef53df56bf81f1debed5ad682605a57e8ae67d1e32883ac78cd583"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle/source.pack",
+     "600",
+     "excl"
+    ],
+    "4e03c5e500d33132d9bda1452f82e2258acfa7ff8e45146796010a89f34cd081"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/receiver.py",
+     "600",
+     "excl"
+    ],
+    "71f182dd5123f365d6e0d28568551d48dc5ed0b48e09a4d0c1c255dfd853feb5"
+   ],
+   [
+    "write_pins",
+    [
+     "{'node': '24.19.0'}"
+    ],
+    {}
+   ],
+   [
+    "step",
+    "source-import",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/receiver.py",
+     "import",
+     "--bundle",
+     "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle",
+     "--destination",
+     "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "--commit",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "--lockfile",
+     "pnpm-lock.yaml"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work",
+    180,
+    false,
+    false
+   ],
+   [
+    "install_loopback_block",
+    [
+     "1234"
+    ],
+    {}
+   ],
+   [
+    "remove_ipc",
+    [],
+    {}
+   ],
+   [
+    "step",
+    "toolchain-install",
+    [
+     "/usr/local/bin/mise",
+     "install"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    900,
+    true,
+    false
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ],
+   [
+    "step",
+    "toolchain-verify",
+    [
+     "/usr/local/bin/mise",
+     "ls",
+     "--current",
+     "--json"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    60,
+    false,
+    false
+   ],
+   [
+    "verify_pins",
+    [
+     "<scratch>/11111111111111111111111111111111/toolchain-verify.log",
+     "{'node': '24.19.0'}"
+    ],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "remove",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "step",
+    "install",
+    [
+     "/usr/local/bin/mise",
+     "exec",
+     "--",
+     "pnpm",
+     "install"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    180,
+    true,
+    false
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "remove",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env",
+     "600",
+     "excl"
+    ],
+    "2d867e182db9715a801a826e508795c3c3c7a630984b8a768cdc14e31159160f"
+   ],
+   [
+    "reap_stale_containers",
+    [],
+    {}
+   ],
+   [
+    "bridges-outside",
+    []
+   ],
+   [
+    "inside-run",
+    [
+     "/usr/bin/unshare",
+     "--net",
+     "/usr/bin/python3",
+     "-B",
+     "<scratch>/11111111111111111111111111111111/worker.py",
+     "--inside",
+     "<scratch>/11111111111111111111111111111111"
+    ],
+    {
+     "check": false,
+     "cwd": "/",
+     "env": {
+      "CI": "true",
+      "DESKTOP_CI": "1",
+      "DO_NOT_TRACK": "1",
+      "HOME": "<scratch>/gate/projects/demo/home",
+      "LANG": "C.UTF-8",
+      "LOGNAME": "ci-demo",
+      "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+      "MISE_YES": "1",
+      "NODE_OPTIONS": "--max-old-space-size=6144",
+      "PATH": "/usr/local/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TURBO_CACHE": "local:rw",
+      "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+      "TURBO_DAEMON": "false",
+      "TURBO_TELEMETRY_DISABLED": "1",
+      "USER": "ci-demo"
+     }
+    }
+   ],
+   [
+    "bridges-inside",
+    []
+   ],
+   [
+    "step",
+    "network-proof",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "-c",
+     "# network_proof.py\n"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DESKTOP_CI_PROOF": "{\"tcp\": [], \"http\": [], \"pg_runner\": null}",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    60,
+    false,
+    true
+   ],
+   [
+    "step",
+    "application-checks",
+    [
+     "/bin/bash",
+     "-c",
+     "/usr/local/bin/mise exec -- bash scripts/preflight.sh --no-build --lint-only && /usr/local/bin/mise exec -- bash scripts/preflight.sh --no-build --typecheck-only && /usr/local/bin/mise exec -- bash scripts/preflight.sh --no-build --test-only"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    1080,
+    false,
+    true
+   ],
+   [
+    "bridges-stop",
+    0
+   ],
+   [
+    "bridges-stop",
+    1
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ]
+  ],
+  "files": {
+   "result.json": "{\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 1, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"checks\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"demo\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 1, \"name\": \"application-checks\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}",
+   "runtime.json": "{\"exports\": {}, \"http\": [], \"ports\": []}"
+  },
+  "results": [
+   "{\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 1, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"checks\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"demo\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 1, \"name\": \"application-checks\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}"
+  ],
+  "root_files": [
+   "application-checks.log",
+   "install.log",
+   "network-proof.log",
+   "network_proof.py",
+   "receiver.py",
+   "result.json",
+   "runtime.json",
+   "source-import.log",
+   "state.json",
+   "toolchain-install.log",
+   "toolchain-verify.log"
+  ],
+  "stdout": [
+   "CI_DESKTOP_RESULT: {\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 1, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"checks\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"demo\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 1, \"name\": \"application-checks\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}"
+  ]
+ },
+ "preflight-census-warm": {
+  "events": [
+   [
+    "reset_workspace",
+    [],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "mkdirs",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle/manifest.json",
+     "600",
+     "excl"
+    ],
+    "26f05c45b7ef53df56bf81f1debed5ad682605a57e8ae67d1e32883ac78cd583"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle/source.pack",
+     "600",
+     "excl"
+    ],
+    "4e03c5e500d33132d9bda1452f82e2258acfa7ff8e45146796010a89f34cd081"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/receiver.py",
+     "600",
+     "excl"
+    ],
+    "71f182dd5123f365d6e0d28568551d48dc5ed0b48e09a4d0c1c255dfd853feb5"
+   ],
+   [
+    "write_pins",
+    [
+     "{'node': '24.19.0'}"
+    ],
+    {}
+   ],
+   [
+    "step",
+    "source-import",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/receiver.py",
+     "import",
+     "--bundle",
+     "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle",
+     "--destination",
+     "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "--commit",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "--lockfile",
+     "pnpm-lock.yaml"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work",
+    180,
+    false,
+    false
+   ],
+   [
+    "install_loopback_block",
+    [
+     "1234"
+    ],
+    {}
+   ],
+   [
+    "remove_ipc",
+    [],
+    {}
+   ],
+   [
+    "step",
+    "toolchain-install",
+    [
+     "/usr/local/bin/mise",
+     "install"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    900,
+    true,
+    false
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ],
+   [
+    "step",
+    "toolchain-verify",
+    [
+     "/usr/local/bin/mise",
+     "ls",
+     "--current",
+     "--json"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    60,
+    false,
+    false
+   ],
+   [
+    "verify_pins",
+    [
+     "<scratch>/11111111111111111111111111111111/toolchain-verify.log",
+     "{'node': '24.19.0'}"
+    ],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "remove",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "step",
+    "install",
+    [
+     "/usr/local/bin/mise",
+     "exec",
+     "--",
+     "pnpm",
+     "install"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    180,
+    true,
+    false
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "remove",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env",
+     "600",
+     "excl"
+    ],
+    "2d867e182db9715a801a826e508795c3c3c7a630984b8a768cdc14e31159160f"
+   ],
+   [
+    "reap_stale_containers",
+    [],
+    {}
+   ],
+   [
+    "bridges-outside",
+    []
+   ],
+   [
+    "inside-run",
+    [
+     "/usr/bin/unshare",
+     "--net",
+     "/usr/bin/python3",
+     "-B",
+     "<scratch>/11111111111111111111111111111111/worker.py",
+     "--inside",
+     "<scratch>/11111111111111111111111111111111"
+    ],
+    {
+     "check": false,
+     "cwd": "/",
+     "env": {
+      "CI": "true",
+      "DESKTOP_CI": "1",
+      "DO_NOT_TRACK": "1",
+      "HOME": "<scratch>/gate/projects/demo/home",
+      "LANG": "C.UTF-8",
+      "LOGNAME": "ci-demo",
+      "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+      "MISE_YES": "1",
+      "NODE_OPTIONS": "--max-old-space-size=6144",
+      "PATH": "/usr/local/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TURBO_CACHE": "local:rw",
+      "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+      "TURBO_DAEMON": "false",
+      "TURBO_TELEMETRY_DISABLED": "1",
+      "USER": "ci-demo"
+     }
+    }
+   ],
+   [
+    "bridges-inside",
+    []
+   ],
+   [
+    "step",
+    "network-proof",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "-c",
+     "# network_proof.py\n"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DESKTOP_CI_PROOF": "{\"tcp\": [], \"http\": [], \"pg_runner\": null}",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    60,
+    false,
+    true
+   ],
+   [
+    "step",
+    "application-checks",
+    [
+     "/bin/bash",
+     "-c",
+     "status=0; /usr/local/bin/mise exec -- bash scripts/preflight.sh --all --no-build --lint-only || status=1; /usr/local/bin/mise exec -- bash scripts/preflight.sh --all --no-build --typecheck-only || status=1; /usr/local/bin/mise exec -- bash scripts/preflight.sh --all --no-build --test-only || status=1; exit \"$status\""
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    1080,
+    false,
+    true
+   ],
+   [
+    "step",
+    "source-identity",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "-c",
+     "import json,subprocess,sys;g=['/usr/bin/git','--no-replace-objects','-c','core.fsmonitor=false','rev-parse','--verify'];d={'commit':subprocess.check_output(g+['HEAD'],text=True).strip(),'tree':subprocess.check_output(g+['HEAD^{tree}'],text=True).strip()};assert d=={'commit':sys.argv[1],'tree':sys.argv[2]};print(json.dumps(d))",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "dddddddddddddddddddddddddddddddddddddddd"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    180,
+    false,
+    true
+   ],
+   [
+    "step",
+    "tracked-source-unchanged",
+    [
+     "/usr/bin/git",
+     "diff",
+     "--exit-code",
+     "HEAD",
+     "--"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    180,
+    false,
+    true
+   ],
+   [
+    "bridges-stop",
+    0
+   ],
+   [
+    "bridges-stop",
+    1
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ]
+  ],
+  "files": {
+   "result.json": "{\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 0, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"warm\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"demo\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"application-checks\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-identity\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"tracked-source-unchanged\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}",
+   "runtime.json": "{\"exports\": {}, \"http\": [], \"ports\": []}"
+  },
+  "results": [
+   "{\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 0, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"warm\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"demo\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"application-checks\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-identity\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"tracked-source-unchanged\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}"
+  ],
+  "root_files": [
+   "application-checks.log",
+   "install.log",
+   "network-proof.log",
+   "network_proof.py",
+   "receiver.py",
+   "result.json",
+   "runtime.json",
+   "source-identity.log",
+   "source-import.log",
+   "state.json",
+   "toolchain-install.log",
+   "toolchain-verify.log",
+   "tracked-source-unchanged.log"
+  ],
+  "stdout": [
+   "CI_DESKTOP_RESULT: {\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 0, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"warm\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"demo\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"application-checks\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-identity\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"tracked-source-unchanged\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}"
+  ]
+ },
+ "tcp-services-green": {
+  "events": [
+   [
+    "reset_workspace",
+    [],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "mkdirs",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle/manifest.json",
+     "600",
+     "excl"
+    ],
+    "26f05c45b7ef53df56bf81f1debed5ad682605a57e8ae67d1e32883ac78cd583"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle/source.pack",
+     "600",
+     "excl"
+    ],
+    "4e03c5e500d33132d9bda1452f82e2258acfa7ff8e45146796010a89f34cd081"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/receiver.py",
+     "600",
+     "excl"
+    ],
+    "71f182dd5123f365d6e0d28568551d48dc5ed0b48e09a4d0c1c255dfd853feb5"
+   ],
+   [
+    "write_pins",
+    [
+     "{'node': '24.19.0'}"
+    ],
+    {}
+   ],
+   [
+    "step",
+    "source-import",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/receiver.py",
+     "import",
+     "--bundle",
+     "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/bundle",
+     "--destination",
+     "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "--commit",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "--lockfile",
+     "pnpm-lock.yaml"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work",
+    180,
+    false,
+    false
+   ],
+   [
+    "install_loopback_block",
+    [
+     "1234"
+    ],
+    {}
+   ],
+   [
+    "remove_ipc",
+    [],
+    {}
+   ],
+   [
+    "step",
+    "toolchain-install",
+    [
+     "/usr/local/bin/mise",
+     "install"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    900,
+    true,
+    false
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ],
+   [
+    "step",
+    "toolchain-verify",
+    [
+     "/usr/local/bin/mise",
+     "ls",
+     "--current",
+     "--json"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    60,
+    false,
+    false
+   ],
+   [
+    "verify_pins",
+    [
+     "<scratch>/11111111111111111111111111111111/toolchain-verify.log",
+     "{'node': '24.19.0'}"
+    ],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "remove",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "step",
+    "install",
+    [
+     "/usr/local/bin/mise",
+     "exec",
+     "--",
+     "pnpm",
+     "install"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    180,
+    true,
+    false
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ],
+   [
+    "user_fs",
+    [
+     "remove",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    "user_fs",
+    [
+     "write",
+     "profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/ci-fixture.env",
+     "600",
+     "excl"
+    ],
+    "2d867e182db9715a801a826e508795c3c3c7a630984b8a768cdc14e31159160f"
+   ],
+   [
+    "reap_stale_containers",
+    [],
+    {}
+   ],
+   [
+    "bridges-outside",
+    [
+     [
+      "6335",
+      "127.0.0.1:6335"
+     ],
+     [
+      "6336",
+      "127.0.0.1:6336"
+     ]
+    ]
+   ],
+   [
+    "inside-run",
+    [
+     "/usr/bin/unshare",
+     "--net",
+     "/usr/bin/python3",
+     "-B",
+     "<scratch>/11111111111111111111111111111111/worker.py",
+     "--inside",
+     "<scratch>/11111111111111111111111111111111"
+    ],
+    {
+     "check": false,
+     "cwd": "/",
+     "env": {
+      "CI": "true",
+      "DESKTOP_CI": "1",
+      "DO_NOT_TRACK": "1",
+      "HOME": "<scratch>/gate/projects/demo/home",
+      "LANG": "C.UTF-8",
+      "LOGNAME": "ci-demo",
+      "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+      "MISE_YES": "1",
+      "NODE_OPTIONS": "--max-old-space-size=6144",
+      "PATH": "/usr/local/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TURBO_CACHE": "local:rw",
+      "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+      "TURBO_DAEMON": "false",
+      "TURBO_TELEMETRY_DISABLED": "1",
+      "USER": "ci-demo"
+     }
+    }
+   ],
+   [
+    "bridges-inside",
+    [
+     6335,
+     6336
+    ]
+   ],
+   [
+    "step",
+    "network-proof",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "-c",
+     "# network_proof.py\n"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DESKTOP_CI_PROOF": "{\"tcp\": [6335, 6336], \"http\": [], \"pg_runner\": null}",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    60,
+    false,
+    true
+   ],
+   [
+    "step",
+    "application-checks",
+    [
+     "/bin/bash",
+     "-c",
+     "/usr/local/bin/mise exec -- bash scripts/preflight.sh --no-build --lint-only && /usr/local/bin/mise exec -- bash scripts/preflight.sh --no-build --typecheck-only && /usr/local/bin/mise exec -- bash scripts/preflight.sh --no-build --test-only"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    1080,
+    false,
+    true
+   ],
+   [
+    "step",
+    "source-identity",
+    [
+     "/usr/bin/python3",
+     "-B",
+     "-c",
+     "import json,subprocess,sys;g=['/usr/bin/git','--no-replace-objects','-c','core.fsmonitor=false','rev-parse','--verify'];d={'commit':subprocess.check_output(g+['HEAD'],text=True).strip(),'tree':subprocess.check_output(g+['HEAD^{tree}'],text=True).strip()};assert d=={'commit':sys.argv[1],'tree':sys.argv[2]};print(json.dumps(d))",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "dddddddddddddddddddddddddddddddddddddddd"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    180,
+    false,
+    true
+   ],
+   [
+    "step",
+    "tracked-source-unchanged",
+    [
+     "/usr/bin/git",
+     "diff",
+     "--exit-code",
+     "HEAD",
+     "--"
+    ],
+    {
+     "CI": "true",
+     "DESKTOP_CI": "1",
+     "DO_NOT_TRACK": "1",
+     "HOME": "<scratch>/gate/projects/demo/home",
+     "LANG": "C.UTF-8",
+     "LOGNAME": "ci-demo",
+     "MISE_TRUSTED_CONFIG_PATHS": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+     "MISE_YES": "1",
+     "NODE_ENV": "test",
+     "NODE_OPTIONS": "--max-old-space-size=6144",
+     "PATH": "/usr/local/bin:/usr/bin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "TURBO_CACHE": "local:rw",
+     "TURBO_CACHE_DIR": "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/turbo-job",
+     "TURBO_DAEMON": "false",
+     "TURBO_TELEMETRY_DISABLED": "1",
+     "USER": "ci-demo"
+    },
+    "<scratch>/gate/projects/demo/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/work/repo",
+    180,
+    false,
+    true
+   ],
+   [
+    "bridges-stop",
+    0
+   ],
+   [
+    "bridges-stop",
+    1
+   ],
+   [
+    "reap_user_processes",
+    [],
+    {}
+   ]
+  ],
+  "files": {
+   "result.json": "{\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 0, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"checks\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"demo\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"application-checks\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-identity\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"tracked-source-unchanged\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}",
+   "runtime.json": "{\"exports\": {}, \"http\": [], \"ports\": [6335, 6336]}"
+  },
+  "results": [
+   "{\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 0, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"checks\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"demo\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"application-checks\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-identity\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"tracked-source-unchanged\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}"
+  ],
+  "root_files": [
+   "application-checks.log",
+   "install.log",
+   "network-proof.log",
+   "network_proof.py",
+   "receiver.py",
+   "result.json",
+   "runtime.json",
+   "source-identity.log",
+   "source-import.log",
+   "state.json",
+   "toolchain-install.log",
+   "toolchain-verify.log",
+   "tracked-source-unchanged.log"
+  ],
+  "stdout": [
+   "CI_DESKTOP_RESULT: {\"commit\": \"cccccccccccccccccccccccccccccccccccccccc\", \"duration_ms\": 0, \"exit_code\": 0, \"failed_tasks\": [], \"job_id\": \"11111111111111111111111111111111\", \"lock_sha256\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"metrics\": {\"cache_hits\": null, \"cache_misses\": null, \"critical_skipped\": null, \"failed_tests\": [], \"lint_s\": 1, \"report_counts\": null, \"reports\": null, \"test_s\": 1, \"tests_failed\": null, \"tests_passed\": 5, \"tests_pending\": null, \"typecheck_s\": 1}, \"nonce\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"operation\": \"checks\", \"profile_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"project\": \"demo\", \"required_sha256\": null, \"runner_id\": \"12345678-1234-1234-1234-123456789abc\", \"schema\": 3, \"status\": \"complete\", \"steps\": [{\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-import\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"toolchain-verify\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"install\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"network-proof\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"application-checks\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"source-identity\"}, {\"duration_ms\": 0, \"exit_code\": 0, \"name\": \"tracked-source-unchanged\"}], \"tree\": \"dddddddddddddddddddddddddddddddddddddddd\"}"
+  ]
+ }
+}

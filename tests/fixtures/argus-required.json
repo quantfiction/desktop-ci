@@ -1,0 +1,29 @@
+{
+  "census": "preflight-history",
+  "critical_suite_pattern": "(^|/)(ledger|reconstruct|ingest|security)/|(^|[-_.])(decimal|privilege|reconcile)([-_.]|$)",
+  "min_tests_passed": 4845,
+  "phases": [
+    "lint",
+    "typecheck",
+    "test"
+  ],
+  "required_reports": {
+    "@argus+agent#test.json": 88,
+    "@argus+agent#test:db.json": 106,
+    "@argus+book-risk#test.json": 121,
+    "@argus+contracts#test.json": 200,
+    "@argus+dashboard#test.json": 1106,
+    "@argus+dashboard#test:db.json": 150,
+    "@argus+db#test.json": 15,
+    "@argus+db#test:db.json": 183,
+    "@argus+gateway#test.json": 1519,
+    "@argus+gateway#test:db.json": 716,
+    "@argus+gateway#test:slow.json": 35,
+    "@argus+kline-read#test.json": 121,
+    "@argus+market-store#test.json": 87,
+    "@argus+test-run-log#test.json": 53,
+    "@argus+trade-analytics#test.json": 203,
+    "@argus+trade-metrics#test.json": 134
+  },
+  "version": 1
+}

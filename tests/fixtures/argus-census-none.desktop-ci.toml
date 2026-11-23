@@ -1,0 +1,33 @@
+version = 1
+project = "argus"
+
+[toolchain.pins]
+node = "24.19.0"
+pnpm = "10.33.4"
+
+[env]
+NODE_ENV = "test"
+# packages/db/test/global-setup.ts starts a throwaway cluster from these binaries (no Docker on the guest).
+ARGUS_TEST_POSTGRES_BIN = "/usr/lib/postgresql/18/bin"
+
+[[setup]]
+name = "install"
+run = ["pnpm", "install", "--frozen-lockfile", "--ignore-scripts", "--network-concurrency=4"]
+network = true
+timeout = 600
+
+[[setup]]
+name = "build-libs"
+run = ["pnpm", "exec", "turbo", "run", "build", "--filter=./contracts", "--filter=./packages/*", "--output-logs=errors-only"]
+timeout = 900
+
+[checks]
+census = "none"
+timeout = 2400
+
+[[checks.phase]]
+name = "verify"
+task = "verify"
+
+[limits]
+job_seconds = 3300

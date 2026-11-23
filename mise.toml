@@ -1,0 +1,10 @@
+[tools]
+python = "3.12"
+
+[tasks.test]
+description = "Run the unit tests (no network, SSH or guest is touched)"
+run = "python3 -B -m unittest discover -s tests -t ."
+
+[tasks.config-check]
+description = "Validate the shipped example configs"
+run = "for f in examples/*.toml; do bin/desktop-ci config --config \"$f\" --commit HEAD >/dev/null && echo \"ok $f\"; done"

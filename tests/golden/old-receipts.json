@@ -1,0 +1,2165 @@
+{
+ "_meta": {
+  "recorded_from": "c59f0d9d82e889ea6f8e7b6d446ee22b3d3ba4e7",
+  "what": "tests/golden_harness.py run against desktop_ci/ identical to this commit"
+ },
+ "census": {
+  "argus/bad-report-json": {
+   "exit": 1,
+   "stdout": "{\"error\": \"report is not JSON\"}\n"
+  },
+  "argus/green": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [], \"lint_s\": 10, \"report_counts\": {\"@argus+agent#test.json\": 105, \"@argus+agent#test:db.json\": 112, \"@argus+book-risk#test.json\": 139, \"@argus+contracts#test.json\": 210, \"@argus+dashboard#test.json\": 1259, \"@argus+dashboard#test:db.json\": 170, \"@argus+db#test.json\": 16, \"@argus+db#test:db.json\": 204, \"@argus+gateway#test.json\": 1709, \"@argus+gateway#test:db.json\": 754, \"@argus+gateway#test:slow.json\": 37, \"@argus+kline-read#test.json\": 125, \"@argus+market-store#test.json\": 90, \"@argus+test-run-log#test.json\": 64, \"@argus+trade-analytics#test.json\": 210, \"@argus+trade-metrics#test.json\": 139}, \"reports\": 16, \"test_s\": 10, \"tests_failed\": 0, \"tests_passed\": 5343, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  },
+  "argus/green-extra-report": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [], \"lint_s\": 10, \"report_counts\": {\"@argus+agent#test.json\": 105, \"@argus+agent#test:db.json\": 112, \"@argus+book-risk#test.json\": 139, \"@argus+contracts#test.json\": 210, \"@argus+dashboard#test.json\": 1259, \"@argus+dashboard#test:db.json\": 170, \"@argus+db#test.json\": 16, \"@argus+db#test:db.json\": 204, \"@argus+gateway#test.json\": 1709, \"@argus+gateway#test:db.json\": 754, \"@argus+gateway#test:slow.json\": 37, \"@argus+kline-read#test.json\": 125, \"@argus+market-store#test.json\": 90, \"@argus+test-run-log#test.json\": 64, \"@argus+trade-analytics#test.json\": 210, \"@argus+trade-metrics#test.json\": 139, \"@new+suite#test.json\": 4}, \"reports\": 17, \"test_s\": 10, \"tests_failed\": 0, \"tests_passed\": 5347, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  },
+  "argus/green-skipped-critical": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [], \"lint_s\": 10, \"report_counts\": {\"@argus+agent#test.json\": 105, \"@argus+agent#test:db.json\": 112, \"@argus+book-risk#test.json\": 139, \"@argus+contracts#test.json\": 210, \"@argus+dashboard#test.json\": 1259, \"@argus+dashboard#test:db.json\": 170, \"@argus+db#test.json\": 16, \"@argus+db#test:db.json\": 204, \"@argus+gateway#test.json\": 1709, \"@argus+gateway#test:db.json\": 754, \"@argus+gateway#test:slow.json\": 37, \"@argus+kline-read#test.json\": 125, \"@argus+market-store#test.json\": 90, \"@argus+test-run-log#test.json\": 64, \"@argus+trade-analytics#test.json\": 210, \"@argus+trade-metrics#test.json\": 139}, \"reports\": 16, \"test_s\": 10, \"tests_failed\": 0, \"tests_passed\": 5343, \"tests_pending\": 2, \"typecheck_s\": 10}}\n"
+  },
+  "argus/green-summary-noise": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [], \"lint_s\": 10, \"report_counts\": {\"@argus+agent#test.json\": 105, \"@argus+agent#test:db.json\": 112, \"@argus+book-risk#test.json\": 139, \"@argus+contracts#test.json\": 210, \"@argus+dashboard#test.json\": 1259, \"@argus+dashboard#test:db.json\": 170, \"@argus+db#test.json\": 16, \"@argus+db#test:db.json\": 204, \"@argus+gateway#test.json\": 1709, \"@argus+gateway#test:db.json\": 754, \"@argus+gateway#test:slow.json\": 37, \"@argus+kline-read#test.json\": 125, \"@argus+market-store#test.json\": 90, \"@argus+test-run-log#test.json\": 64, \"@argus+trade-analytics#test.json\": 210, \"@argus+trade-metrics#test.json\": 139}, \"reports\": 16, \"task_times\": [{\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 16, \"task\": \"@argus/trade-metrics#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 15, \"task\": \"@argus/trade-analytics#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 14, \"task\": \"@argus/test-run-log#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 13, \"task\": \"@argus/market-store#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 12, \"task\": \"@argus/kline-read#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 11, \"task\": \"@argus/gateway#test:slow\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 10, \"task\": \"@argus/gateway#test:db\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 9, \"task\": \"@argus/gateway#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 8, \"task\": \"@argus/db#test:db\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 7, \"task\": \"@argus/db#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 6, \"task\": \"@argus/dashboard#test:db\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 5, \"task\": \"@argus/dashboard#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 4, \"task\": \"@argus/contracts#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 3, \"task\": \"@argus/book-risk#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 2, \"task\": \"@argus/agent#test:db\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 1, \"task\": \"@argus/agent#test\"}], \"test_s\": 10, \"tests_failed\": 0, \"tests_passed\": 5343, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  },
+  "argus/green-warm": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [], \"lint_s\": 10, \"report_counts\": {\"@argus+agent#test.json\": 105, \"@argus+agent#test:db.json\": 112, \"@argus+book-risk#test.json\": 139, \"@argus+contracts#test.json\": 210, \"@argus+dashboard#test.json\": 1259, \"@argus+dashboard#test:db.json\": 170, \"@argus+db#test.json\": 16, \"@argus+db#test:db.json\": 204, \"@argus+gateway#test.json\": 1709, \"@argus+gateway#test:db.json\": 754, \"@argus+gateway#test:slow.json\": 37, \"@argus+kline-read#test.json\": 125, \"@argus+market-store#test.json\": 90, \"@argus+test-run-log#test.json\": 64, \"@argus+trade-analytics#test.json\": 210, \"@argus+trade-metrics#test.json\": 139}, \"reports\": 16, \"test_s\": 10, \"tests_failed\": 0, \"tests_passed\": 5343, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  },
+  "argus/green-with-summaries": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [], \"lint_s\": 10, \"report_counts\": {\"@argus+agent#test.json\": 105, \"@argus+agent#test:db.json\": 112, \"@argus+book-risk#test.json\": 139, \"@argus+contracts#test.json\": 210, \"@argus+dashboard#test.json\": 1259, \"@argus+dashboard#test:db.json\": 170, \"@argus+db#test.json\": 16, \"@argus+db#test:db.json\": 204, \"@argus+gateway#test.json\": 1709, \"@argus+gateway#test:db.json\": 754, \"@argus+gateway#test:slow.json\": 37, \"@argus+kline-read#test.json\": 125, \"@argus+market-store#test.json\": 90, \"@argus+test-run-log#test.json\": 64, \"@argus+trade-analytics#test.json\": 210, \"@argus+trade-metrics#test.json\": 139}, \"reports\": 16, \"task_times\": [{\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 16, \"task\": \"@argus/trade-metrics#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 15, \"task\": \"@argus/trade-analytics#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 14, \"task\": \"@argus/test-run-log#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 13, \"task\": \"@argus/market-store#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 12, \"task\": \"@argus/kline-read#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 11, \"task\": \"@argus/gateway#test:slow\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 10, \"task\": \"@argus/gateway#test:db\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 9, \"task\": \"@argus/gateway#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 8, \"task\": \"@argus/db#test:db\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 7, \"task\": \"@argus/db#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 6, \"task\": \"@argus/dashboard#test:db\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 5, \"task\": \"@argus/dashboard#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 4, \"task\": \"@argus/contracts#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 3, \"task\": \"@argus/book-risk#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 2, \"task\": \"@argus/agent#test:db\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 1, \"task\": \"@argus/agent#test\"}], \"test_s\": 10, \"tests_failed\": 0, \"tests_passed\": 5343, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  },
+  "argus/history-other-commit": {
+   "exit": 1,
+   "stdout": "{\"error\": \"history row is for another commit\"}\n"
+  },
+  "argus/hit-test-task-without-report": {
+   "exit": 1,
+   "stdout": "{\"error\": \"a required test report is missing: @argus+agent#test.json\"}\n"
+  },
+  "argus/no-history": {
+   "exit": 1,
+   "stdout": "{\"error\": \"cannot open .preflight-history.jsonl (FileNotFoundError)\"}\n"
+  },
+  "argus/pending-record": {
+   "exit": 1,
+   "stdout": "{\"error\": \"a test report has tests that never ran: @argus+agent#test.json\"}\n"
+  },
+  "argus/red-failed-test": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [\"@x/app#test\"], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [\"@x/app#test :: a.test.ts :: works\"], \"lint_s\": 10, \"report_counts\": {\"@argus+agent#test.json\": 105, \"@argus+agent#test:db.json\": 112, \"@argus+book-risk#test.json\": 139, \"@argus+contracts#test.json\": 210, \"@argus+dashboard#test.json\": 1259, \"@argus+dashboard#test:db.json\": 170, \"@argus+db#test.json\": 16, \"@argus+db#test:db.json\": 204, \"@argus+gateway#test.json\": 1709, \"@argus+gateway#test:db.json\": 754, \"@argus+gateway#test:slow.json\": 37, \"@argus+kline-read#test.json\": 125, \"@argus+market-store#test.json\": 90, \"@argus+test-run-log#test.json\": 64, \"@argus+trade-analytics#test.json\": 210, \"@argus+trade-metrics#test.json\": 139}, \"reports\": 16, \"test_s\": 10, \"tests_failed\": 1, \"tests_passed\": 5343, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  },
+  "argus/red-one-phase": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [\"@x/app#lint\"], \"metrics\": {\"cache_hits\": 3, \"cache_misses\": 4, \"critical_skipped\": null, \"failed_tests\": [\"@x/app#lint :: a.test.ts :: works\"], \"lint_s\": 10, \"report_counts\": null, \"reports\": null, \"test_s\": null, \"tests_failed\": null, \"tests_passed\": null, \"tests_pending\": null, \"typecheck_s\": null}}\n"
+  },
+  "argus/red-warm": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [\"@x/app#test\"], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [\"@x/app#test :: a.test.ts :: works\"], \"lint_s\": 10, \"report_counts\": {\"@argus+agent#test.json\": 105, \"@argus+agent#test:db.json\": 112, \"@argus+book-risk#test.json\": 139, \"@argus+contracts#test.json\": 210, \"@argus+dashboard#test.json\": 1259, \"@argus+dashboard#test:db.json\": 170, \"@argus+db#test.json\": 16, \"@argus+db#test:db.json\": 204, \"@argus+gateway#test.json\": 1709, \"@argus+gateway#test:db.json\": 754, \"@argus+gateway#test:slow.json\": 37, \"@argus+kline-read#test.json\": 125, \"@argus+market-store#test.json\": 90, \"@argus+test-run-log#test.json\": 64, \"@argus+trade-analytics#test.json\": 210, \"@argus+trade-metrics#test.json\": 139}, \"reports\": 16, \"test_s\": 10, \"tests_failed\": 1, \"tests_passed\": 5343, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  },
+  "argus/report-below-floor": {
+   "exit": 1,
+   "stdout": "{\"error\": \"a required test report ran too few tests: @argus+agent#test.json\"}\n"
+  },
+  "mindhive/bad-report-json": {
+   "exit": 1,
+   "stdout": "{\"error\": \"report is not JSON\"}\n"
+  },
+  "mindhive/green": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [], \"lint_s\": 10, \"report_counts\": {\"++#test:scripts.json\": 60, \"@second-brain+agent-host#test.json\": 73, \"@second-brain+agent-host#test:db.json\": 86, \"@second-brain+agent-host#test:live.json\": 3, \"@second-brain+agent-runtime#test.json\": 72, \"@second-brain+agent-tools#test.json\": 85, \"@second-brain+agent-tools#test:db.json\": 98, \"@second-brain+agent-tools#test:live.json\": 3, \"@second-brain+agent-tools-bootstrap#test.json\": 84, \"@second-brain+attachments#test.json\": 3, \"@second-brain+code-indexing#test.json\": 70, \"@second-brain+config#test.json\": 83, \"@second-brain+db-client#test.json\": 96, \"@second-brain+db-client#test:db.json\": 69, \"@second-brain+db-client#test:live.json\": 82, \"@second-brain+discord#test.json\": 3, \"@second-brain+discord-bridge#test.json\": 68, \"@second-brain+errors#test.json\": 81, \"@second-brain+ical-parser#test.json\": 94, \"@second-brain+lifecycle-executor#test.json\": 67, \"@second-brain+lifecycle-executor#test:db.json\": 80, \"@second-brain+lifecycle-executor#test:live.json\": 93, \"@second-brain+logger#test.json\": 66, \"@second-brain+pi-mindhive-tools#test.json\": 79, \"@second-brain+shared-utils#test.json\": 92, \"@second-brain+slack-client#test.json\": 65, \"@second-brain+telegram-bridge#test.json\": 78, \"@second-brain+web#test.json\": 91, \"@second-brain+web#test:db.json\": 64, \"@second-brain+web#test:live.json\": 3, \"@second-brain+worker#test.json\": 90, \"@second-brain+worker#test:db.json\": 63, \"@second-brain+worker#test:live.json\": 3}, \"reports\": 33, \"test_s\": 10, \"tests_failed\": 0, \"tests_passed\": 2147, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  },
+  "mindhive/green-extra-report": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [], \"lint_s\": 10, \"report_counts\": {\"++#test:scripts.json\": 60, \"@new+suite#test.json\": 4, \"@second-brain+agent-host#test.json\": 73, \"@second-brain+agent-host#test:db.json\": 86, \"@second-brain+agent-host#test:live.json\": 3, \"@second-brain+agent-runtime#test.json\": 72, \"@second-brain+agent-tools#test.json\": 85, \"@second-brain+agent-tools#test:db.json\": 98, \"@second-brain+agent-tools#test:live.json\": 3, \"@second-brain+agent-tools-bootstrap#test.json\": 84, \"@second-brain+attachments#test.json\": 3, \"@second-brain+code-indexing#test.json\": 70, \"@second-brain+config#test.json\": 83, \"@second-brain+db-client#test.json\": 96, \"@second-brain+db-client#test:db.json\": 69, \"@second-brain+db-client#test:live.json\": 82, \"@second-brain+discord#test.json\": 3, \"@second-brain+discord-bridge#test.json\": 68, \"@second-brain+errors#test.json\": 81, \"@second-brain+ical-parser#test.json\": 94, \"@second-brain+lifecycle-executor#test.json\": 67, \"@second-brain+lifecycle-executor#test:db.json\": 80, \"@second-brain+lifecycle-executor#test:live.json\": 93, \"@second-brain+logger#test.json\": 66, \"@second-brain+pi-mindhive-tools#test.json\": 79, \"@second-brain+shared-utils#test.json\": 92, \"@second-brain+slack-client#test.json\": 65, \"@second-brain+telegram-bridge#test.json\": 78, \"@second-brain+web#test.json\": 91, \"@second-brain+web#test:db.json\": 64, \"@second-brain+web#test:live.json\": 3, \"@second-brain+worker#test.json\": 90, \"@second-brain+worker#test:db.json\": 63, \"@second-brain+worker#test:live.json\": 3}, \"reports\": 34, \"test_s\": 10, \"tests_failed\": 0, \"tests_passed\": 2151, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  },
+  "mindhive/green-skipped-critical": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 2, \"failed_tests\": [], \"lint_s\": 10, \"report_counts\": {\"++#test:scripts.json\": 60, \"@second-brain+agent-host#test.json\": 73, \"@second-brain+agent-host#test:db.json\": 86, \"@second-brain+agent-host#test:live.json\": 3, \"@second-brain+agent-runtime#test.json\": 72, \"@second-brain+agent-tools#test.json\": 85, \"@second-brain+agent-tools#test:db.json\": 98, \"@second-brain+agent-tools#test:live.json\": 3, \"@second-brain+agent-tools-bootstrap#test.json\": 84, \"@second-brain+attachments#test.json\": 3, \"@second-brain+code-indexing#test.json\": 70, \"@second-brain+config#test.json\": 83, \"@second-brain+db-client#test.json\": 96, \"@second-brain+db-client#test:db.json\": 69, \"@second-brain+db-client#test:live.json\": 82, \"@second-brain+discord#test.json\": 3, \"@second-brain+discord-bridge#test.json\": 68, \"@second-brain+errors#test.json\": 81, \"@second-brain+ical-parser#test.json\": 94, \"@second-brain+lifecycle-executor#test.json\": 67, \"@second-brain+lifecycle-executor#test:db.json\": 80, \"@second-brain+lifecycle-executor#test:live.json\": 93, \"@second-brain+logger#test.json\": 66, \"@second-brain+pi-mindhive-tools#test.json\": 79, \"@second-brain+shared-utils#test.json\": 92, \"@second-brain+slack-client#test.json\": 65, \"@second-brain+telegram-bridge#test.json\": 78, \"@second-brain+web#test.json\": 91, \"@second-brain+web#test:db.json\": 64, \"@second-brain+web#test:live.json\": 3, \"@second-brain+worker#test.json\": 90, \"@second-brain+worker#test:db.json\": 63, \"@second-brain+worker#test:live.json\": 3}, \"reports\": 33, \"test_s\": 10, \"tests_failed\": 0, \"tests_passed\": 2147, \"tests_pending\": 2, \"typecheck_s\": 10}}\n"
+  },
+  "mindhive/green-summary-noise": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [], \"lint_s\": 10, \"report_counts\": {\"++#test:scripts.json\": 60, \"@second-brain+agent-host#test.json\": 73, \"@second-brain+agent-host#test:db.json\": 86, \"@second-brain+agent-host#test:live.json\": 3, \"@second-brain+agent-runtime#test.json\": 72, \"@second-brain+agent-tools#test.json\": 85, \"@second-brain+agent-tools#test:db.json\": 98, \"@second-brain+agent-tools#test:live.json\": 3, \"@second-brain+agent-tools-bootstrap#test.json\": 84, \"@second-brain+attachments#test.json\": 3, \"@second-brain+code-indexing#test.json\": 70, \"@second-brain+config#test.json\": 83, \"@second-brain+db-client#test.json\": 96, \"@second-brain+db-client#test:db.json\": 69, \"@second-brain+db-client#test:live.json\": 82, \"@second-brain+discord#test.json\": 3, \"@second-brain+discord-bridge#test.json\": 68, \"@second-brain+errors#test.json\": 81, \"@second-brain+ical-parser#test.json\": 94, \"@second-brain+lifecycle-executor#test.json\": 67, \"@second-brain+lifecycle-executor#test:db.json\": 80, \"@second-brain+lifecycle-executor#test:live.json\": 93, \"@second-brain+logger#test.json\": 66, \"@second-brain+pi-mindhive-tools#test.json\": 79, \"@second-brain+shared-utils#test.json\": 92, \"@second-brain+slack-client#test.json\": 65, \"@second-brain+telegram-bridge#test.json\": 78, \"@second-brain+web#test.json\": 91, \"@second-brain+web#test:db.json\": 64, \"@second-brain+web#test:live.json\": 3, \"@second-brain+worker#test.json\": 90, \"@second-brain+worker#test:db.json\": 63, \"@second-brain+worker#test:live.json\": 3}, \"reports\": 33, \"task_times\": [{\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 33, \"task\": \"@second-brain/worker#test:live\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 32, \"task\": \"@second-brain/worker#test:db\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 31, \"task\": \"@second-brain/worker#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 30, \"task\": \"@second-brain/web#test:live\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 29, \"task\": \"@second-brain/web#test:db\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 28, \"task\": \"@second-brain/web#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 27, \"task\": \"@second-brain/telegram-bridge#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 26, \"task\": \"@second-brain/slack-client#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 25, \"task\": \"@second-brain/shared-utils#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 24, \"task\": \"@second-brain/pi-mindhive-tools#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 23, \"task\": \"@second-brain/logger#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 22, \"task\": \"@second-brain/lifecycle-executor#test:live\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 21, \"task\": \"@second-brain/lifecycle-executor#test:db\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 20, \"task\": \"@second-brain/lifecycle-executor#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 19, \"task\": \"@second-brain/ical-parser#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 18, \"task\": \"@second-brain/errors#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 17, \"task\": \"@second-brain/discord-bridge#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 16, \"task\": \"@second-brain/discord#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 15, \"task\": \"@second-brain/db-client#test:live\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 14, \"task\": \"@second-brain/db-client#test:db\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 13, \"task\": \"@second-brain/db-client#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 12, \"task\": \"@second-brain/config#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 11, \"task\": \"@second-brain/code-indexing#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 10, \"task\": \"@second-brain/attachments#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 9, \"task\": \"@second-brain/agent-tools-bootstrap#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 8, \"task\": \"@second-brain/agent-tools#test:live\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 7, \"task\": \"@second-brain/agent-tools#test:db\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 6, \"task\": \"@second-brain/agent-tools#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 5, \"task\": \"@second-brain/agent-runtime#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 4, \"task\": \"@second-brain/agent-host#test:live\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 3, \"task\": \"@second-brain/agent-host#test:db\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 2, \"task\": \"@second-brain/agent-host#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 1, \"task\": \"//#test:scripts\"}], \"test_s\": 10, \"tests_failed\": 0, \"tests_passed\": 2147, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  },
+  "mindhive/green-warm": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [], \"lint_s\": 10, \"report_counts\": {\"++#test:scripts.json\": 60, \"@second-brain+agent-host#test.json\": 73, \"@second-brain+agent-host#test:db.json\": 86, \"@second-brain+agent-host#test:live.json\": 3, \"@second-brain+agent-runtime#test.json\": 72, \"@second-brain+agent-tools#test.json\": 85, \"@second-brain+agent-tools#test:db.json\": 98, \"@second-brain+agent-tools#test:live.json\": 3, \"@second-brain+agent-tools-bootstrap#test.json\": 84, \"@second-brain+attachments#test.json\": 3, \"@second-brain+code-indexing#test.json\": 70, \"@second-brain+config#test.json\": 83, \"@second-brain+db-client#test.json\": 96, \"@second-brain+db-client#test:db.json\": 69, \"@second-brain+db-client#test:live.json\": 82, \"@second-brain+discord#test.json\": 3, \"@second-brain+discord-bridge#test.json\": 68, \"@second-brain+errors#test.json\": 81, \"@second-brain+ical-parser#test.json\": 94, \"@second-brain+lifecycle-executor#test.json\": 67, \"@second-brain+lifecycle-executor#test:db.json\": 80, \"@second-brain+lifecycle-executor#test:live.json\": 93, \"@second-brain+logger#test.json\": 66, \"@second-brain+pi-mindhive-tools#test.json\": 79, \"@second-brain+shared-utils#test.json\": 92, \"@second-brain+slack-client#test.json\": 65, \"@second-brain+telegram-bridge#test.json\": 78, \"@second-brain+web#test.json\": 91, \"@second-brain+web#test:db.json\": 64, \"@second-brain+web#test:live.json\": 3, \"@second-brain+worker#test.json\": 90, \"@second-brain+worker#test:db.json\": 63, \"@second-brain+worker#test:live.json\": 3}, \"reports\": 33, \"test_s\": 10, \"tests_failed\": 0, \"tests_passed\": 2147, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  },
+  "mindhive/green-with-summaries": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [], \"lint_s\": 10, \"report_counts\": {\"++#test:scripts.json\": 60, \"@second-brain+agent-host#test.json\": 73, \"@second-brain+agent-host#test:db.json\": 86, \"@second-brain+agent-host#test:live.json\": 3, \"@second-brain+agent-runtime#test.json\": 72, \"@second-brain+agent-tools#test.json\": 85, \"@second-brain+agent-tools#test:db.json\": 98, \"@second-brain+agent-tools#test:live.json\": 3, \"@second-brain+agent-tools-bootstrap#test.json\": 84, \"@second-brain+attachments#test.json\": 3, \"@second-brain+code-indexing#test.json\": 70, \"@second-brain+config#test.json\": 83, \"@second-brain+db-client#test.json\": 96, \"@second-brain+db-client#test:db.json\": 69, \"@second-brain+db-client#test:live.json\": 82, \"@second-brain+discord#test.json\": 3, \"@second-brain+discord-bridge#test.json\": 68, \"@second-brain+errors#test.json\": 81, \"@second-brain+ical-parser#test.json\": 94, \"@second-brain+lifecycle-executor#test.json\": 67, \"@second-brain+lifecycle-executor#test:db.json\": 80, \"@second-brain+lifecycle-executor#test:live.json\": 93, \"@second-brain+logger#test.json\": 66, \"@second-brain+pi-mindhive-tools#test.json\": 79, \"@second-brain+shared-utils#test.json\": 92, \"@second-brain+slack-client#test.json\": 65, \"@second-brain+telegram-bridge#test.json\": 78, \"@second-brain+web#test.json\": 91, \"@second-brain+web#test:db.json\": 64, \"@second-brain+web#test:live.json\": 3, \"@second-brain+worker#test.json\": 90, \"@second-brain+worker#test:db.json\": 63, \"@second-brain+worker#test:live.json\": 3}, \"reports\": 33, \"task_times\": [{\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 33, \"task\": \"@second-brain/worker#test:live\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 32, \"task\": \"@second-brain/worker#test:db\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 31, \"task\": \"@second-brain/worker#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 30, \"task\": \"@second-brain/web#test:live\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 29, \"task\": \"@second-brain/web#test:db\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 28, \"task\": \"@second-brain/web#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 27, \"task\": \"@second-brain/telegram-bridge#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 26, \"task\": \"@second-brain/slack-client#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 25, \"task\": \"@second-brain/shared-utils#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 24, \"task\": \"@second-brain/pi-mindhive-tools#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 23, \"task\": \"@second-brain/logger#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 22, \"task\": \"@second-brain/lifecycle-executor#test:live\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 21, \"task\": \"@second-brain/lifecycle-executor#test:db\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 20, \"task\": \"@second-brain/lifecycle-executor#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 19, \"task\": \"@second-brain/ical-parser#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 18, \"task\": \"@second-brain/errors#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 17, \"task\": \"@second-brain/discord-bridge#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 16, \"task\": \"@second-brain/discord#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 15, \"task\": \"@second-brain/db-client#test:live\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 14, \"task\": \"@second-brain/db-client#test:db\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 13, \"task\": \"@second-brain/db-client#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 12, \"task\": \"@second-brain/config#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 11, \"task\": \"@second-brain/code-indexing#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 10, \"task\": \"@second-brain/attachments#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 9, \"task\": \"@second-brain/agent-tools-bootstrap#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 8, \"task\": \"@second-brain/agent-tools#test:live\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 7, \"task\": \"@second-brain/agent-tools#test:db\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 6, \"task\": \"@second-brain/agent-tools#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 5, \"task\": \"@second-brain/agent-runtime#test\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 4, \"task\": \"@second-brain/agent-host#test:live\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 3, \"task\": \"@second-brain/agent-host#test:db\"}, {\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 2, \"task\": \"@second-brain/agent-host#test\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 1, \"task\": \"//#test:scripts\"}], \"test_s\": 10, \"tests_failed\": 0, \"tests_passed\": 2147, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  },
+  "mindhive/history-other-commit": {
+   "exit": 1,
+   "stdout": "{\"error\": \"history row is for another commit\"}\n"
+  },
+  "mindhive/hit-test-task-without-report": {
+   "exit": 1,
+   "stdout": "{\"error\": \"a required test report is missing: ++#test:scripts.json\"}\n"
+  },
+  "mindhive/no-history": {
+   "exit": 1,
+   "stdout": "{\"error\": \"cannot open .preflight-history.jsonl (FileNotFoundError)\"}\n"
+  },
+  "mindhive/pending-record": {
+   "exit": 1,
+   "stdout": "{\"error\": \"a test report has tests that never ran: ++#test:scripts.json\"}\n"
+  },
+  "mindhive/red-failed-test": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [\"@x/app#test\"], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [\"@x/app#test :: a.test.ts :: works\"], \"lint_s\": 10, \"report_counts\": {\"++#test:scripts.json\": 60, \"@second-brain+agent-host#test.json\": 73, \"@second-brain+agent-host#test:db.json\": 86, \"@second-brain+agent-host#test:live.json\": 3, \"@second-brain+agent-runtime#test.json\": 72, \"@second-brain+agent-tools#test.json\": 85, \"@second-brain+agent-tools#test:db.json\": 98, \"@second-brain+agent-tools#test:live.json\": 3, \"@second-brain+agent-tools-bootstrap#test.json\": 84, \"@second-brain+attachments#test.json\": 3, \"@second-brain+code-indexing#test.json\": 70, \"@second-brain+config#test.json\": 83, \"@second-brain+db-client#test.json\": 96, \"@second-brain+db-client#test:db.json\": 69, \"@second-brain+db-client#test:live.json\": 82, \"@second-brain+discord#test.json\": 3, \"@second-brain+discord-bridge#test.json\": 68, \"@second-brain+errors#test.json\": 81, \"@second-brain+ical-parser#test.json\": 94, \"@second-brain+lifecycle-executor#test.json\": 67, \"@second-brain+lifecycle-executor#test:db.json\": 80, \"@second-brain+lifecycle-executor#test:live.json\": 93, \"@second-brain+logger#test.json\": 66, \"@second-brain+pi-mindhive-tools#test.json\": 79, \"@second-brain+shared-utils#test.json\": 92, \"@second-brain+slack-client#test.json\": 65, \"@second-brain+telegram-bridge#test.json\": 78, \"@second-brain+web#test.json\": 91, \"@second-brain+web#test:db.json\": 64, \"@second-brain+web#test:live.json\": 3, \"@second-brain+worker#test.json\": 90, \"@second-brain+worker#test:db.json\": 63, \"@second-brain+worker#test:live.json\": 3}, \"reports\": 33, \"test_s\": 10, \"tests_failed\": 1, \"tests_passed\": 2147, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  },
+  "mindhive/red-one-phase": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [\"@x/app#lint\"], \"metrics\": {\"cache_hits\": 3, \"cache_misses\": 4, \"critical_skipped\": null, \"failed_tests\": [\"@x/app#lint :: a.test.ts :: works\"], \"lint_s\": 10, \"report_counts\": null, \"reports\": null, \"test_s\": null, \"tests_failed\": null, \"tests_passed\": null, \"tests_pending\": null, \"typecheck_s\": null}}\n"
+  },
+  "mindhive/red-warm": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [\"@x/app#test\"], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [\"@x/app#test :: a.test.ts :: works\"], \"lint_s\": 10, \"report_counts\": {\"++#test:scripts.json\": 60, \"@second-brain+agent-host#test.json\": 73, \"@second-brain+agent-host#test:db.json\": 86, \"@second-brain+agent-host#test:live.json\": 3, \"@second-brain+agent-runtime#test.json\": 72, \"@second-brain+agent-tools#test.json\": 85, \"@second-brain+agent-tools#test:db.json\": 98, \"@second-brain+agent-tools#test:live.json\": 3, \"@second-brain+agent-tools-bootstrap#test.json\": 84, \"@second-brain+attachments#test.json\": 3, \"@second-brain+code-indexing#test.json\": 70, \"@second-brain+config#test.json\": 83, \"@second-brain+db-client#test.json\": 96, \"@second-brain+db-client#test:db.json\": 69, \"@second-brain+db-client#test:live.json\": 82, \"@second-brain+discord#test.json\": 3, \"@second-brain+discord-bridge#test.json\": 68, \"@second-brain+errors#test.json\": 81, \"@second-brain+ical-parser#test.json\": 94, \"@second-brain+lifecycle-executor#test.json\": 67, \"@second-brain+lifecycle-executor#test:db.json\": 80, \"@second-brain+lifecycle-executor#test:live.json\": 93, \"@second-brain+logger#test.json\": 66, \"@second-brain+pi-mindhive-tools#test.json\": 79, \"@second-brain+shared-utils#test.json\": 92, \"@second-brain+slack-client#test.json\": 65, \"@second-brain+telegram-bridge#test.json\": 78, \"@second-brain+web#test.json\": 91, \"@second-brain+web#test:db.json\": 64, \"@second-brain+web#test:live.json\": 3, \"@second-brain+worker#test.json\": 90, \"@second-brain+worker#test:db.json\": 63, \"@second-brain+worker#test:live.json\": 3}, \"reports\": 33, \"test_s\": 10, \"tests_failed\": 1, \"tests_passed\": 2147, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  },
+  "mindhive/report-below-floor": {
+   "exit": 1,
+   "stdout": "{\"error\": \"a required test report ran too few tests: ++#test:scripts.json\"}\n"
+  },
+  "no-profile/bad-report-json": {
+   "exit": 1,
+   "stdout": "{\"error\": \"report is not JSON\"}\n"
+  },
+  "no-profile/green": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [], \"lint_s\": 10, \"report_counts\": {\"@x+web#test.json\": 7, \"@x+web#test:db.json\": 5}, \"reports\": 2, \"test_s\": 10, \"tests_failed\": 0, \"tests_passed\": 12, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  },
+  "no-profile/green-extra-report": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [], \"lint_s\": 10, \"report_counts\": {\"@new+suite#test.json\": 4, \"@x+web#test.json\": 7, \"@x+web#test:db.json\": 5}, \"reports\": 3, \"test_s\": 10, \"tests_failed\": 0, \"tests_passed\": 16, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  },
+  "no-profile/green-skipped-critical": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [], \"lint_s\": 10, \"report_counts\": {\"@x+web#test.json\": 7, \"@x+web#test:db.json\": 5}, \"reports\": 2, \"test_s\": 10, \"tests_failed\": 0, \"tests_passed\": 12, \"tests_pending\": 2, \"typecheck_s\": 10}}\n"
+  },
+  "no-profile/green-summary-noise": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [], \"lint_s\": 10, \"report_counts\": {\"@x+web#test.json\": 7, \"@x+web#test:db.json\": 5}, \"reports\": 2, \"task_times\": [{\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 2, \"task\": \"@x/web#test:db\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 1, \"task\": \"@x/web#test\"}], \"test_s\": 10, \"tests_failed\": 0, \"tests_passed\": 12, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  },
+  "no-profile/green-warm": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [], \"lint_s\": 10, \"report_counts\": {\"@x+web#test.json\": 7, \"@x+web#test:db.json\": 5}, \"reports\": 2, \"test_s\": 10, \"tests_failed\": 0, \"tests_passed\": 12, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  },
+  "no-profile/green-with-summaries": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [], \"lint_s\": 10, \"report_counts\": {\"@x+web#test.json\": 7, \"@x+web#test:db.json\": 5}, \"reports\": 2, \"task_times\": [{\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 2, \"task\": \"@x/web#test:db\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 1, \"task\": \"@x/web#test\"}], \"test_s\": 10, \"tests_failed\": 0, \"tests_passed\": 12, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  },
+  "no-profile/history-other-commit": {
+   "exit": 1,
+   "stdout": "{\"error\": \"history row is for another commit\"}\n"
+  },
+  "no-profile/hit-test-task-without-report": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [], \"lint_s\": 10, \"report_counts\": {\"@x+web#test:db.json\": 5}, \"reports\": 1, \"task_times\": [{\"cache\": \"HIT\", \"exit_code\": 0, \"seconds\": 2, \"task\": \"@x/web#test:db\"}, {\"cache\": \"MISS\", \"exit_code\": 0, \"seconds\": 1, \"task\": \"@x/web#test\"}], \"test_s\": 10, \"tests_failed\": 0, \"tests_passed\": 5, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  },
+  "no-profile/no-history": {
+   "exit": 1,
+   "stdout": "{\"error\": \"cannot open .preflight-history.jsonl (FileNotFoundError)\"}\n"
+  },
+  "no-profile/pending-record": {
+   "exit": 1,
+   "stdout": "{\"error\": \"a test report has tests that never ran: @x+web#test.json\"}\n"
+  },
+  "no-profile/red-failed-test": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [\"@x/app#test\"], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [\"@x/app#test :: a.test.ts :: works\"], \"lint_s\": 10, \"report_counts\": {\"@x+web#test.json\": 7, \"@x+web#test:db.json\": 5}, \"reports\": 2, \"test_s\": 10, \"tests_failed\": 1, \"tests_passed\": 12, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  },
+  "no-profile/red-one-phase": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [\"@x/app#lint\"], \"metrics\": {\"cache_hits\": 3, \"cache_misses\": 4, \"critical_skipped\": null, \"failed_tests\": [\"@x/app#lint :: a.test.ts :: works\"], \"lint_s\": 10, \"report_counts\": null, \"reports\": null, \"test_s\": null, \"tests_failed\": null, \"tests_passed\": null, \"tests_pending\": null, \"typecheck_s\": null}}\n"
+  },
+  "no-profile/red-warm": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [\"@x/app#test\"], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [\"@x/app#test :: a.test.ts :: works\"], \"lint_s\": 10, \"report_counts\": {\"@x+web#test.json\": 7, \"@x+web#test:db.json\": 5}, \"reports\": 2, \"test_s\": 10, \"tests_failed\": 1, \"tests_passed\": 12, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  },
+  "no-profile/report-below-floor": {
+   "exit": 0,
+   "stdout": "{\"failed_tasks\": [], \"metrics\": {\"cache_hits\": 9, \"cache_misses\": 12, \"critical_skipped\": 0, \"failed_tests\": [], \"lint_s\": 10, \"report_counts\": {\"@x+web#test.json\": 0, \"@x+web#test:db.json\": 5}, \"reports\": 2, \"test_s\": 10, \"tests_failed\": 0, \"tests_passed\": 5, \"tests_pending\": 0, \"typecheck_s\": 10}}\n"
+  }
+ },
+ "config": {
+  "configs": {
+   "argus-census-none.desktop-ci.toml": {
+    "config_sha256": "ec9ea98d5c8fe1151bfe48a5b12449e7aee592dfadac91a3208605135693abef",
+    "keys": [
+     "bisect",
+     "checks",
+     "env",
+     "fixture",
+     "limits",
+     "prepare",
+     "project",
+     "services",
+     "setup",
+     "source",
+     "toolchain",
+     "version"
+    ],
+    "steps": {
+     "checks": [
+      "source-import",
+      "toolchain-install",
+      "toolchain-verify",
+      "install",
+      "build-libs",
+      "network-proof",
+      "application-checks",
+      "source-identity",
+      "tracked-source-unchanged"
+     ],
+     "warm": [
+      "source-import",
+      "toolchain-install",
+      "toolchain-verify",
+      "install",
+      "build-libs",
+      "network-proof",
+      "application-checks",
+      "source-identity",
+      "tracked-source-unchanged"
+     ]
+    }
+   },
+   "argus.desktop-ci.toml": {
+    "config_sha256": "5e158574ff5642f410f54ffa2000c7142565530acf966ec0e7d28d850c57d5a4",
+    "keys": [
+     "bisect",
+     "checks",
+     "env",
+     "fixture",
+     "limits",
+     "prepare",
+     "project",
+     "services",
+     "setup",
+     "source",
+     "toolchain",
+     "version"
+    ],
+    "steps": {
+     "checks": [
+      "source-import",
+      "toolchain-install",
+      "toolchain-verify",
+      "install",
+      "build-libs",
+      "dashboard-nuxt-prepare",
+      "network-proof",
+      "application-checks",
+      "source-identity",
+      "tracked-source-unchanged"
+     ],
+     "warm": [
+      "source-import",
+      "toolchain-install",
+      "toolchain-verify",
+      "install",
+      "build-libs",
+      "dashboard-nuxt-prepare",
+      "network-proof",
+      "application-checks",
+      "source-identity",
+      "tracked-source-unchanged"
+     ]
+    }
+   },
+   "mindhive.desktop-ci.toml": {
+    "config_sha256": "014cd8d415c70218f2282aa100cbef4b3a9946518a7dc5fc7cce91117e1ff401",
+    "keys": [
+     "bisect",
+     "checks",
+     "env",
+     "fixture",
+     "limits",
+     "prepare",
+     "project",
+     "services",
+     "setup",
+     "source",
+     "toolchain",
+     "version"
+    ],
+    "steps": {
+     "bisect": [
+      "source-import",
+      "toolchain-install",
+      "toolchain-verify",
+      "frozen-install",
+      "local-esm-patch",
+      "ci-dependency-bootstrap",
+      "network-proof",
+      "fixture-database",
+      "fixture-migrations",
+      "fixture-environment",
+      "task-run",
+      "source-identity",
+      "tracked-source-unchanged"
+     ],
+     "checks": [
+      "source-import",
+      "toolchain-install",
+      "toolchain-verify",
+      "frozen-install",
+      "local-esm-patch",
+      "ci-dependency-bootstrap",
+      "network-proof",
+      "fixture-database",
+      "fixture-migrations",
+      "fixture-environment",
+      "application-checks",
+      "source-identity",
+      "tracked-source-unchanged"
+     ],
+     "warm": [
+      "source-import",
+      "toolchain-install",
+      "toolchain-verify",
+      "frozen-install",
+      "local-esm-patch",
+      "ci-dependency-bootstrap",
+      "network-proof",
+      "fixture-database",
+      "fixture-migrations",
+      "fixture-environment",
+      "application-checks",
+      "source-identity",
+      "tracked-source-unchanged"
+     ]
+    }
+   },
+   "sample": {
+    "config_sha256": "dc5a3722d3dd6f6a5ad71bafa003b53ae230c2ed13e187fde7aab49223526598",
+    "keys": [
+     "bisect",
+     "checks",
+     "env",
+     "fixture",
+     "limits",
+     "prepare",
+     "project",
+     "services",
+     "setup",
+     "source",
+     "toolchain",
+     "version"
+    ]
+   }
+  },
+  "profiles": {
+   "argus-required.json": {
+    "file_sha256": "0ed395ea9b8145d07dfa6f4efb76121666452437c294964d607ffacee0445e59",
+    "normalized": {
+     "census": "preflight-history",
+     "critical_suite_pattern": "(^|/)(ledger|reconstruct|ingest|security)/|(^|[-_.])(decimal|privilege|reconcile)([-_.]|$)",
+     "min_tests_passed": 4845,
+     "phases": [
+      "lint",
+      "typecheck",
+      "test"
+     ],
+     "required_reports": {
+      "@argus+agent#test.json": 88,
+      "@argus+agent#test:db.json": 106,
+      "@argus+book-risk#test.json": 121,
+      "@argus+contracts#test.json": 200,
+      "@argus+dashboard#test.json": 1106,
+      "@argus+dashboard#test:db.json": 150,
+      "@argus+db#test.json": 15,
+      "@argus+db#test:db.json": 183,
+      "@argus+gateway#test.json": 1519,
+      "@argus+gateway#test:db.json": 716,
+      "@argus+gateway#test:slow.json": 35,
+      "@argus+kline-read#test.json": 121,
+      "@argus+market-store#test.json": 87,
+      "@argus+test-run-log#test.json": 53,
+      "@argus+trade-analytics#test.json": 203,
+      "@argus+trade-metrics#test.json": 134
+     },
+     "version": 1
+    },
+    "normalized_sha256": "e225aba821855c40be17bdcd410edcc70cb9356fdda7457d81349e93bb531435"
+   },
+   "mindhive-required.json": {
+    "file_sha256": "a1b156c398c4008c5083830caf864ae3f91eadad9fea7ff38c8ee54dbdfe55ea",
+    "normalized": {
+     "census": "preflight-history",
+     "critical_suite_pattern": "(^|[-_.])(auth|migration)([-_.]|$)",
+     "min_tests_passed": 1000,
+     "phases": [
+      "lint",
+      "typecheck",
+      "test"
+     ],
+     "required_reports": {
+      "++#test:scripts.json": 1,
+      "@second-brain+agent-host#test.json": 1,
+      "@second-brain+agent-host#test:db.json": 1,
+      "@second-brain+agent-host#test:live.json": 0,
+      "@second-brain+agent-runtime#test.json": 1,
+      "@second-brain+agent-tools#test.json": 1,
+      "@second-brain+agent-tools#test:db.json": 1,
+      "@second-brain+agent-tools#test:live.json": 0,
+      "@second-brain+agent-tools-bootstrap#test.json": 1,
+      "@second-brain+attachments#test.json": 0,
+      "@second-brain+code-indexing#test.json": 1,
+      "@second-brain+config#test.json": 1,
+      "@second-brain+db-client#test.json": 1,
+      "@second-brain+db-client#test:db.json": 1,
+      "@second-brain+db-client#test:live.json": 1,
+      "@second-brain+discord#test.json": 0,
+      "@second-brain+discord-bridge#test.json": 1,
+      "@second-brain+errors#test.json": 1,
+      "@second-brain+ical-parser#test.json": 1,
+      "@second-brain+lifecycle-executor#test.json": 1,
+      "@second-brain+lifecycle-executor#test:db.json": 1,
+      "@second-brain+lifecycle-executor#test:live.json": 1,
+      "@second-brain+logger#test.json": 1,
+      "@second-brain+pi-mindhive-tools#test.json": 1,
+      "@second-brain+shared-utils#test.json": 1,
+      "@second-brain+slack-client#test.json": 1,
+      "@second-brain+telegram-bridge#test.json": 1,
+      "@second-brain+web#test.json": 1,
+      "@second-brain+web#test:db.json": 1,
+      "@second-brain+web#test:live.json": 0,
+      "@second-brain+worker#test.json": 1,
+      "@second-brain+worker#test:db.json": 1,
+      "@second-brain+worker#test:live.json": 0
+     },
+     "version": 1
+    },
+    "normalized_sha256": "762cf1300577a14d26adc4f9cb6f669b63d60d9948ab0efca465951e1ed8acc9"
+   }
+  }
+ },
+ "controller": {
+  "argus": {
+   "exit": 0,
+   "expected_keys": {
+    "census_required": "bool",
+    "commit": "str",
+    "job_id": "str",
+    "lock_sha256": "str",
+    "nonce": "str",
+    "operation": "str",
+    "profile_sha256": "str",
+    "project": "str",
+    "required": "dict",
+    "required_sha256": "str",
+    "runner_id": "str",
+    "step_names": "list",
+    "tree": "str"
+   },
+   "files": [
+    "cache_promote.py",
+    "cache_server.py",
+    "census.py",
+    "ci_config.py",
+    "ipcclean.py",
+    "network.py",
+    "network_proof.py",
+    "receiver.py",
+    "userfs.py",
+    "worker.py"
+   ],
+   "lock_files_exist": [
+    "state/desktop-ci/desktop.lock"
+   ],
+   "lock_flock_mode": "LOCK_EX",
+   "locks_taken_in_order": [
+    [
+     "<scratch>/state/desktop-ci/desktop.lock",
+     2
+    ]
+   ],
+   "manifest_keys": [
+    "commit",
+    "lock_sha256",
+    "object_count",
+    "pack_bytes",
+    "pack_sha256",
+    "schema",
+    "tree"
+   ],
+   "request_keys": [
+    "_files",
+    "_unit_seconds",
+    "code_sha256",
+    "config",
+    "hostname",
+    "job_id",
+    "manifest",
+    "nonce",
+    "operation",
+    "pack_base64",
+    "profile_sha256",
+    "project",
+    "required",
+    "required_sha256",
+    "runner_id",
+    "task"
+   ],
+   "request_task_operation": [
+    "checks",
+    null
+   ],
+   "required_in_request": {
+    "census": "preflight-history",
+    "critical_suite_pattern": "(^|/)(ledger|reconstruct|ingest|security)/|(^|[-_.])(decimal|privilege|reconcile)([-_.]|$)",
+    "min_tests_passed": 4845,
+    "phases": [
+     "lint",
+     "typecheck",
+     "test"
+    ],
+    "required_reports": {
+     "@argus+agent#test.json": 88,
+     "@argus+agent#test:db.json": 106,
+     "@argus+book-risk#test.json": 121,
+     "@argus+contracts#test.json": 200,
+     "@argus+dashboard#test.json": 1106,
+     "@argus+dashboard#test:db.json": 150,
+     "@argus+db#test.json": 15,
+     "@argus+db#test:db.json": 183,
+     "@argus+gateway#test.json": 1519,
+     "@argus+gateway#test:db.json": 716,
+     "@argus+gateway#test:slow.json": 35,
+     "@argus+kline-read#test.json": 121,
+     "@argus+market-store#test.json": 87,
+     "@argus+test-run-log#test.json": 53,
+     "@argus+trade-analytics#test.json": 203,
+     "@argus+trade-metrics#test.json": 134
+    },
+    "version": 1
+   },
+   "result_file_is_sorted_json_with_newline": true,
+   "result_keys": [
+    "commit",
+    "duration_ms",
+    "exit_code",
+    "failed_tasks",
+    "job_id",
+    "lock_sha256",
+    "metrics",
+    "nonce",
+    "operation",
+    "profile_sha256",
+    "project",
+    "required_sha256",
+    "runner_id",
+    "schema",
+    "status",
+    "steps",
+    "tree"
+   ],
+   "result_metrics_keys": [
+    "cache_hits",
+    "cache_misses",
+    "critical_skipped",
+    "failed_tests",
+    "lint_s",
+    "report_counts",
+    "reports",
+    "test_s",
+    "tests_failed",
+    "tests_passed",
+    "tests_pending",
+    "typecheck_s"
+   ],
+   "stderr_lines": [
+    "[desktop] waiting for the desktop lock (<scratch>/state/desktop-ci/desktop.lock)",
+    "[desktop] job <hex>: argus checks at <hex>",
+    "[desktop] job <hex>: GREEN in 1s (lint 1s, typecheck 1s, tests 1s, 5343 passed)"
+   ]
+  },
+  "argus-with-desktop-ci-locks": {
+   "exit": 0,
+   "expected_keys": {
+    "census_required": "bool",
+    "commit": "str",
+    "job_id": "str",
+    "lock_sha256": "str",
+    "nonce": "str",
+    "operation": "str",
+    "profile_sha256": "str",
+    "project": "str",
+    "required": "dict",
+    "required_sha256": "str",
+    "runner_id": "str",
+    "step_names": "list",
+    "tree": "str"
+   },
+   "files": [
+    "cache_promote.py",
+    "cache_server.py",
+    "census.py",
+    "ci_config.py",
+    "ipcclean.py",
+    "network.py",
+    "network_proof.py",
+    "receiver.py",
+    "userfs.py",
+    "worker.py"
+   ],
+   "lock_files_exist": [
+    "repositories/mindhive/.git/overseer-desktop.lock",
+    "state/desktop-ci/desktop.lock"
+   ],
+   "lock_flock_mode": "LOCK_EX",
+   "locks_taken_in_order": [
+    [
+     "<scratch>/state/desktop-ci/desktop.lock",
+     2
+    ],
+    [
+     "<scratch>/repositories/mindhive/.git/overseer-desktop.lock",
+     2
+    ]
+   ],
+   "manifest_keys": [
+    "commit",
+    "lock_sha256",
+    "object_count",
+    "pack_bytes",
+    "pack_sha256",
+    "schema",
+    "tree"
+   ],
+   "request_keys": [
+    "_files",
+    "_unit_seconds",
+    "code_sha256",
+    "config",
+    "hostname",
+    "job_id",
+    "manifest",
+    "nonce",
+    "operation",
+    "pack_base64",
+    "profile_sha256",
+    "project",
+    "required",
+    "required_sha256",
+    "runner_id",
+    "task"
+   ],
+   "request_task_operation": [
+    "checks",
+    null
+   ],
+   "required_in_request": {
+    "census": "preflight-history",
+    "critical_suite_pattern": "(^|/)(ledger|reconstruct|ingest|security)/|(^|[-_.])(decimal|privilege|reconcile)([-_.]|$)",
+    "min_tests_passed": 4845,
+    "phases": [
+     "lint",
+     "typecheck",
+     "test"
+    ],
+    "required_reports": {
+     "@argus+agent#test.json": 88,
+     "@argus+agent#test:db.json": 106,
+     "@argus+book-risk#test.json": 121,
+     "@argus+contracts#test.json": 200,
+     "@argus+dashboard#test.json": 1106,
+     "@argus+dashboard#test:db.json": 150,
+     "@argus+db#test.json": 15,
+     "@argus+db#test:db.json": 183,
+     "@argus+gateway#test.json": 1519,
+     "@argus+gateway#test:db.json": 716,
+     "@argus+gateway#test:slow.json": 35,
+     "@argus+kline-read#test.json": 121,
+     "@argus+market-store#test.json": 87,
+     "@argus+test-run-log#test.json": 53,
+     "@argus+trade-analytics#test.json": 203,
+     "@argus+trade-metrics#test.json": 134
+    },
+    "version": 1
+   },
+   "result_file_is_sorted_json_with_newline": true,
+   "result_keys": [
+    "commit",
+    "duration_ms",
+    "exit_code",
+    "failed_tasks",
+    "job_id",
+    "lock_sha256",
+    "metrics",
+    "nonce",
+    "operation",
+    "profile_sha256",
+    "project",
+    "required_sha256",
+    "runner_id",
+    "schema",
+    "status",
+    "steps",
+    "tree"
+   ],
+   "result_metrics_keys": [
+    "cache_hits",
+    "cache_misses",
+    "critical_skipped",
+    "failed_tests",
+    "lint_s",
+    "report_counts",
+    "reports",
+    "test_s",
+    "tests_failed",
+    "tests_passed",
+    "tests_pending",
+    "typecheck_s"
+   ],
+   "stderr_lines": [
+    "[desktop] waiting for the desktop lock (<scratch>/state/desktop-ci/desktop.lock)",
+    "[desktop] waiting for the desktop lock (<scratch>/repositories/mindhive/.git/overseer-desktop.lock)",
+    "[desktop] job <hex>: argus checks at <hex>",
+    "[desktop] job <hex>: GREEN in 1s (lint 1s, typecheck 1s, tests 1s, 5343 passed)"
+   ]
+  },
+  "argus-with-every-lock-source": {
+   "exit": 0,
+   "expected_keys": {
+    "census_required": "bool",
+    "commit": "str",
+    "job_id": "str",
+    "lock_sha256": "str",
+    "nonce": "str",
+    "operation": "str",
+    "profile_sha256": "str",
+    "project": "str",
+    "required": "dict",
+    "required_sha256": "str",
+    "runner_id": "str",
+    "step_names": "list",
+    "tree": "str"
+   },
+   "files": [
+    "cache_promote.py",
+    "cache_server.py",
+    "census.py",
+    "ci_config.py",
+    "ipcclean.py",
+    "network.py",
+    "network_proof.py",
+    "receiver.py",
+    "userfs.py",
+    "worker.py"
+   ],
+   "lock_files_exist": [
+    "a.lock",
+    "m.lock",
+    "repositories/mindhive/.git/overseer-desktop.lock",
+    "state/desktop-ci/desktop.lock",
+    "z.lock"
+   ],
+   "lock_flock_mode": "LOCK_EX",
+   "locks_taken_in_order": [
+    [
+     "<scratch>/state/desktop-ci/desktop.lock",
+     2
+    ],
+    [
+     "<scratch>/a.lock",
+     2
+    ],
+    [
+     "<scratch>/m.lock",
+     2
+    ],
+    [
+     "<scratch>/repositories/mindhive/.git/overseer-desktop.lock",
+     2
+    ],
+    [
+     "<scratch>/z.lock",
+     2
+    ]
+   ],
+   "manifest_keys": [
+    "commit",
+    "lock_sha256",
+    "object_count",
+    "pack_bytes",
+    "pack_sha256",
+    "schema",
+    "tree"
+   ],
+   "request_keys": [
+    "_files",
+    "_unit_seconds",
+    "code_sha256",
+    "config",
+    "hostname",
+    "job_id",
+    "manifest",
+    "nonce",
+    "operation",
+    "pack_base64",
+    "profile_sha256",
+    "project",
+    "required",
+    "required_sha256",
+    "runner_id",
+    "task"
+   ],
+   "request_task_operation": [
+    "checks",
+    null
+   ],
+   "required_in_request": {
+    "census": "preflight-history",
+    "critical_suite_pattern": "(^|/)(ledger|reconstruct|ingest|security)/|(^|[-_.])(decimal|privilege|reconcile)([-_.]|$)",
+    "min_tests_passed": 4845,
+    "phases": [
+     "lint",
+     "typecheck",
+     "test"
+    ],
+    "required_reports": {
+     "@argus+agent#test.json": 88,
+     "@argus+agent#test:db.json": 106,
+     "@argus+book-risk#test.json": 121,
+     "@argus+contracts#test.json": 200,
+     "@argus+dashboard#test.json": 1106,
+     "@argus+dashboard#test:db.json": 150,
+     "@argus+db#test.json": 15,
+     "@argus+db#test:db.json": 183,
+     "@argus+gateway#test.json": 1519,
+     "@argus+gateway#test:db.json": 716,
+     "@argus+gateway#test:slow.json": 35,
+     "@argus+kline-read#test.json": 121,
+     "@argus+market-store#test.json": 87,
+     "@argus+test-run-log#test.json": 53,
+     "@argus+trade-analytics#test.json": 203,
+     "@argus+trade-metrics#test.json": 134
+    },
+    "version": 1
+   },
+   "result_file_is_sorted_json_with_newline": true,
+   "result_keys": [
+    "commit",
+    "duration_ms",
+    "exit_code",
+    "failed_tasks",
+    "job_id",
+    "lock_sha256",
+    "metrics",
+    "nonce",
+    "operation",
+    "profile_sha256",
+    "project",
+    "required_sha256",
+    "runner_id",
+    "schema",
+    "status",
+    "steps",
+    "tree"
+   ],
+   "result_metrics_keys": [
+    "cache_hits",
+    "cache_misses",
+    "critical_skipped",
+    "failed_tests",
+    "lint_s",
+    "report_counts",
+    "reports",
+    "test_s",
+    "tests_failed",
+    "tests_passed",
+    "tests_pending",
+    "typecheck_s"
+   ],
+   "stderr_lines": [
+    "[desktop] waiting for the desktop lock (<scratch>/state/desktop-ci/desktop.lock)",
+    "[desktop] waiting for the desktop lock (<scratch>/a.lock)",
+    "[desktop] waiting for the desktop lock (<scratch>/m.lock)",
+    "[desktop] waiting for the desktop lock (<scratch>/repositories/mindhive/.git/overseer-desktop.lock)",
+    "[desktop] waiting for the desktop lock (<scratch>/z.lock)",
+    "[desktop] job <hex>: argus checks at <hex>",
+    "[desktop] job <hex>: GREEN in 1s (lint 1s, typecheck 1s, tests 1s, 5343 passed)"
+   ]
+  },
+  "demo-no-profile": {
+   "exit": 0,
+   "expected_keys": {
+    "census_required": "bool",
+    "commit": "str",
+    "job_id": "str",
+    "lock_sha256": "str",
+    "nonce": "str",
+    "operation": "str",
+    "profile_sha256": "str",
+    "project": "str",
+    "required": "NoneType",
+    "required_sha256": "NoneType",
+    "runner_id": "str",
+    "step_names": "list",
+    "tree": "str"
+   },
+   "files": [
+    "cache_promote.py",
+    "cache_server.py",
+    "census.py",
+    "ci_config.py",
+    "ipcclean.py",
+    "network.py",
+    "network_proof.py",
+    "receiver.py",
+    "userfs.py",
+    "worker.py"
+   ],
+   "lock_files_exist": [
+    "state/desktop-ci/desktop.lock"
+   ],
+   "lock_flock_mode": "LOCK_EX",
+   "locks_taken_in_order": [
+    [
+     "<scratch>/state/desktop-ci/desktop.lock",
+     2
+    ]
+   ],
+   "manifest_keys": [
+    "commit",
+    "lock_sha256",
+    "object_count",
+    "pack_bytes",
+    "pack_sha256",
+    "schema",
+    "tree"
+   ],
+   "request_keys": [
+    "_files",
+    "_unit_seconds",
+    "code_sha256",
+    "config",
+    "hostname",
+    "job_id",
+    "manifest",
+    "nonce",
+    "operation",
+    "pack_base64",
+    "profile_sha256",
+    "project",
+    "required",
+    "required_sha256",
+    "runner_id",
+    "task"
+   ],
+   "request_task_operation": [
+    "checks",
+    null
+   ],
+   "required_in_request": null,
+   "result_file_is_sorted_json_with_newline": true,
+   "result_keys": [
+    "commit",
+    "duration_ms",
+    "exit_code",
+    "failed_tasks",
+    "job_id",
+    "lock_sha256",
+    "metrics",
+    "nonce",
+    "operation",
+    "profile_sha256",
+    "project",
+    "required_sha256",
+    "runner_id",
+    "schema",
+    "status",
+    "steps",
+    "tree"
+   ],
+   "result_metrics_keys": [
+    "cache_hits",
+    "cache_misses",
+    "critical_skipped",
+    "failed_tests",
+    "lint_s",
+    "report_counts",
+    "reports",
+    "test_s",
+    "tests_failed",
+    "tests_passed",
+    "tests_pending",
+    "typecheck_s"
+   ],
+   "stderr_lines": [
+    "[desktop] waiting for the desktop lock (<scratch>/state/desktop-ci/desktop.lock)",
+    "[desktop] job <hex>: demo checks at <hex>",
+    "[desktop] job <hex>: GREEN in 1s (lint 1s, typecheck 1s, tests 1s, 3 passed)"
+   ]
+  },
+  "mindhive": {
+   "exit": 0,
+   "expected_keys": {
+    "census_required": "bool",
+    "commit": "str",
+    "job_id": "str",
+    "lock_sha256": "str",
+    "nonce": "str",
+    "operation": "str",
+    "profile_sha256": "str",
+    "project": "str",
+    "required": "dict",
+    "required_sha256": "str",
+    "runner_id": "str",
+    "step_names": "list",
+    "tree": "str"
+   },
+   "files": [
+    "cache_promote.py",
+    "cache_server.py",
+    "census.py",
+    "ci_config.py",
+    "ipcclean.py",
+    "network.py",
+    "network_proof.py",
+    "receiver.py",
+    "userfs.py",
+    "worker.py"
+   ],
+   "lock_files_exist": [
+    "state/desktop-ci/desktop.lock"
+   ],
+   "lock_flock_mode": "LOCK_EX",
+   "locks_taken_in_order": [
+    [
+     "<scratch>/state/desktop-ci/desktop.lock",
+     2
+    ]
+   ],
+   "manifest_keys": [
+    "commit",
+    "lock_sha256",
+    "object_count",
+    "pack_bytes",
+    "pack_sha256",
+    "schema",
+    "tree"
+   ],
+   "request_keys": [
+    "_files",
+    "_unit_seconds",
+    "code_sha256",
+    "config",
+    "hostname",
+    "job_id",
+    "manifest",
+    "nonce",
+    "operation",
+    "pack_base64",
+    "profile_sha256",
+    "project",
+    "required",
+    "required_sha256",
+    "runner_id",
+    "task"
+   ],
+   "request_task_operation": [
+    "checks",
+    null
+   ],
+   "required_in_request": {
+    "census": "preflight-history",
+    "critical_suite_pattern": "(^|[-_.])(auth|migration)([-_.]|$)",
+    "min_tests_passed": 1000,
+    "phases": [
+     "lint",
+     "typecheck",
+     "test"
+    ],
+    "required_reports": {
+     "++#test:scripts.json": 1,
+     "@second-brain+agent-host#test.json": 1,
+     "@second-brain+agent-host#test:db.json": 1,
+     "@second-brain+agent-host#test:live.json": 0,
+     "@second-brain+agent-runtime#test.json": 1,
+     "@second-brain+agent-tools#test.json": 1,
+     "@second-brain+agent-tools#test:db.json": 1,
+     "@second-brain+agent-tools#test:live.json": 0,
+     "@second-brain+agent-tools-bootstrap#test.json": 1,
+     "@second-brain+attachments#test.json": 0,
+     "@second-brain+code-indexing#test.json": 1,
+     "@second-brain+config#test.json": 1,
+     "@second-brain+db-client#test.json": 1,
+     "@second-brain+db-client#test:db.json": 1,
+     "@second-brain+db-client#test:live.json": 1,
+     "@second-brain+discord#test.json": 0,
+     "@second-brain+discord-bridge#test.json": 1,
+     "@second-brain+errors#test.json": 1,
+     "@second-brain+ical-parser#test.json": 1,
+     "@second-brain+lifecycle-executor#test.json": 1,
+     "@second-brain+lifecycle-executor#test:db.json": 1,
+     "@second-brain+lifecycle-executor#test:live.json": 1,
+     "@second-brain+logger#test.json": 1,
+     "@second-brain+pi-mindhive-tools#test.json": 1,
+     "@second-brain+shared-utils#test.json": 1,
+     "@second-brain+slack-client#test.json": 1,
+     "@second-brain+telegram-bridge#test.json": 1,
+     "@second-brain+web#test.json": 1,
+     "@second-brain+web#test:db.json": 1,
+     "@second-brain+web#test:live.json": 0,
+     "@second-brain+worker#test.json": 1,
+     "@second-brain+worker#test:db.json": 1,
+     "@second-brain+worker#test:live.json": 0
+    },
+    "version": 1
+   },
+   "result_file_is_sorted_json_with_newline": true,
+   "result_keys": [
+    "commit",
+    "duration_ms",
+    "exit_code",
+    "failed_tasks",
+    "job_id",
+    "lock_sha256",
+    "metrics",
+    "nonce",
+    "operation",
+    "profile_sha256",
+    "project",
+    "required_sha256",
+    "runner_id",
+    "schema",
+    "status",
+    "steps",
+    "tree"
+   ],
+   "result_metrics_keys": [
+    "cache_hits",
+    "cache_misses",
+    "critical_skipped",
+    "failed_tests",
+    "lint_s",
+    "report_counts",
+    "reports",
+    "test_s",
+    "tests_failed",
+    "tests_passed",
+    "tests_pending",
+    "typecheck_s"
+   ],
+   "stderr_lines": [
+    "[desktop] waiting for the desktop lock (<scratch>/state/desktop-ci/desktop.lock)",
+    "[desktop] job <hex>: mindhive checks at <hex>",
+    "[desktop] job <hex>: GREEN in 1s (lint 1s, typecheck 1s, tests 1s, 2147 passed)"
+   ]
+  }
+ },
+ "logs": {
+  "default-transport-0": {
+   "command_prefix": "sudo /usr/bin/python3 -B -c '\nimport glo",
+   "command_tail": "'.join(line[:1000] for line in kept[-count:]))\n' 0123456789abcdef0123456789abcdef application-checks 120 '' ''",
+   "exit": 0,
+   "stderr": "",
+   "stdout": "line one\nline two\n"
+  },
+  "default-transport-255": {
+   "command_prefix": "sudo /usr/bin/python3 -B -c '\nimport glo",
+   "command_tail": "'.join(line[:1000] for line in kept[-count:]))\n' 0123456789abcdef0123456789abcdef application-checks 120 '' ''",
+   "exit": 3,
+   "stderr": "",
+   "stdout": "line one\nline two\n"
+  },
+  "guest_logs_program_sha256": "561ba87460a84db9f3f50dffcc90106716422b2d8a637a5cf81f539788706ea6",
+  "lines-task-match-transport-0": {
+   "command_prefix": "sudo /usr/bin/python3 -B -c '\nimport glo",
+   "command_tail": "line in kept[-count:]))\n' 0123456789abcdef0123456789abcdef application-checks 300 '@x/db#test:db' 'FAIL|Error'",
+   "exit": 0,
+   "stderr": "",
+   "stdout": "line one\nline two\n"
+  },
+  "lines-task-match-transport-255": {
+   "command_prefix": "sudo /usr/bin/python3 -B -c '\nimport glo",
+   "command_tail": "line in kept[-count:]))\n' 0123456789abcdef0123456789abcdef application-checks 300 '@x/db#test:db' 'FAIL|Error'",
+   "exit": 3,
+   "stderr": "",
+   "stdout": "line one\nline two\n"
+  },
+  "preflight-step-transport-0": {
+   "command_prefix": "sudo /usr/bin/python3 -B -c '\nimport glo",
+   "command_tail": "n'\"'\"'.join(line[:1000] for line in kept[-count:]))\n' 0123456789abcdef0123456789abcdef preflight-test 50 '' ''",
+   "exit": 0,
+   "stderr": "",
+   "stdout": "line one\nline two\n"
+  },
+  "preflight-step-transport-255": {
+   "command_prefix": "sudo /usr/bin/python3 -B -c '\nimport glo",
+   "command_tail": "n'\"'\"'.join(line[:1000] for line in kept[-count:]))\n' 0123456789abcdef0123456789abcdef preflight-test 50 '' ''",
+   "exit": 3,
+   "stderr": "",
+   "stdout": "line one\nline two\n"
+  }
+ },
+ "verify": {
+  "argus-green": {
+   "bad-commit-argument": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: --commit must be a full 40-hex commit id\n",
+    "stdout": ""
+   },
+   "bad-project-argument": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: --project is not a valid project name\n",
+    "stdout": ""
+   },
+   "bad-task-times": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Invalid task cache status)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Invalid task cache status)\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Invalid task cache status"
+   },
+   "commit-id": "c2a92457a41f9611934b66481903d3bd4a749e00",
+   "commit-the-repo-lacks": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: commit_mismatch: 9d16abbd6160 is not a commit in the repository, so its tree is unknown\n",
+    "stdout": "{\"cause\": \"commit_mismatch\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"9d16abbd6160 is not a commit in the repository, so its tree is unknown\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\"}\n"
+   },
+   "directory": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a regular file\n",
+    "stdout": ""
+   },
+   "duplicate-key": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not JSON (or repeats a key)\n",
+    "stdout": ""
+   },
+   "duration-too-long": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Invalid duration)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Invalid duration)\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Invalid duration"
+   },
+   "empty-file": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not JSON (or repeats a key)\n",
+    "stdout": ""
+   },
+   "exit-code-float": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Invalid check exit code)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Invalid check exit code)\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Invalid check exit code"
+   },
+   "extra-carried-field": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Unexpected response fields)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Unexpected response fields)\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Unexpected response fields"
+   },
+   "extra-field": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Unexpected response fields)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Unexpected response fields)\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Unexpected response fields"
+   },
+   "green": {
+    "exit": 0,
+    "stderr": "desktop-ci verify-receipt: green: argus 9d16abbd6160 job 2851eeb9, 5343 tests\n",
+    "stdout": "{\"cause\": null, \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"duration_ms\": 564906, \"exit\": 0, \"job_id\": \"2851eeb9e51b4ed1ac3c22136222afaf\", \"message\": \"argus 9d16abbd6160 job 2851eeb9, 5343 tests\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"green\", \"tests_passed\": 5343, \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "ok"
+   },
+   "green-but-a-step-failed": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: step_failed: the receipt is green but step network-proof failed\n",
+    "stdout": "{\"cause\": \"step_failed\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt is green but step network-proof failed\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Steps continued after a fail-fast failure"
+   },
+   "green-but-failed-tasks": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: step_failed: the receipt is green but lists failed tasks\n",
+    "stdout": "{\"cause\": \"step_failed\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt is green but lists failed tasks\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Green response omitted or failed a required check"
+   },
+   "green-in-a-repo-that-has-the-commit": {
+    "exit": 0,
+    "stderr": "desktop-ci verify-receipt: green: argus c2a92457a41f job 2851eeb9, 5343 tests\n",
+    "stdout": "{\"cause\": null, \"commit\": \"c2a92457a41f9611934b66481903d3bd4a749e00\", \"duration_ms\": 564906, \"exit\": 0, \"job_id\": \"2851eeb9e51b4ed1ac3c22136222afaf\", \"message\": \"argus c2a92457a41f job 2851eeb9, 5343 tests\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"green\", \"tests_passed\": 5343, \"tree\": \"5a57e18a6f7a6a75366ca9f7881e454f9672606a\"}\n"
+   },
+   "green-no-json-flag": {
+    "exit": 0,
+    "stderr": "desktop-ci verify-receipt: green: argus 9d16abbd6160 job 2851eeb9, 5343 tests\n",
+    "stdout": ""
+   },
+   "green-plain-output": {
+    "exit": 0,
+    "stderr": "desktop-ci verify-receipt: green: argus 9d16abbd6160 job 2851eeb9, 5343 tests\n",
+    "stdout": "",
+    "writer": "ok"
+   },
+   "green-with-task-times": {
+    "exit": 0,
+    "stderr": "desktop-ci verify-receipt: green: argus 9d16abbd6160 job 2851eeb9, 5343 tests\n",
+    "stdout": "{\"cause\": null, \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"duration_ms\": 564906, \"exit\": 0, \"job_id\": \"2851eeb9e51b4ed1ac3c22136222afaf\", \"message\": \"argus 9d16abbd6160 job 2851eeb9, 5343 tests\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"green\", \"tests_passed\": 5343, \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "ok"
+   },
+   "job-id-malformed": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Invalid job_id identity)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Invalid job_id identity)\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Invalid job_id identity"
+   },
+   "json-list": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Unexpected response fields)\n",
+    "stdout": ""
+   },
+   "metrics-below-the-floor": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: census_floor: the test census is short: 10 tests passed, the floor is 4845\n",
+    "stdout": "{\"cause\": \"census_floor\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the test census is short: 10 tests passed, the floor is 4845\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Green full checks lack a consistent report manifest"
+   },
+   "metrics-critical-skipped": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: census_floor: the test census is short: a critical suite was skipped\n",
+    "stdout": "{\"cause\": \"census_floor\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the test census is short: a critical suite was skipped\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Green full checks lack a positive, failure-free test census"
+   },
+   "metrics-failed-test-listed": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: census_floor: the test census is short: failed tests are listed\n",
+    "stdout": "{\"cause\": \"census_floor\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the test census is short: failed tests are listed\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Green full checks lack a positive, failure-free test census"
+   },
+   "metrics-manifest-does-not-add-up": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: census_floor: the test census is short: the report manifest does not add up to the test count\n",
+    "stdout": "{\"cause\": \"census_floor\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the test census is short: the report manifest does not add up to the test count\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Green full checks lack a consistent report manifest"
+   },
+   "metrics-negative-count": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Invalid tests_pending)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Invalid tests_pending)\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Invalid tests_pending"
+   },
+   "metrics-no-manifest": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: census_floor: the test census is short: no report manifest\n",
+    "stdout": "{\"cause\": \"census_floor\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the test census is short: no report manifest\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Green full checks lack a consistent report manifest"
+   },
+   "metrics-no-timing": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: census_floor: the test census is short: the lint phase left no timing\n",
+    "stdout": "{\"cause\": \"census_floor\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the test census is short: the lint phase left no timing\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Green full checks omitted a phase or test census"
+   },
+   "metrics-report-at-zero": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: census_floor: the test census is short: report @argus+agent#test.json is missing or below its floor 88\n",
+    "stdout": "{\"cause\": \"census_floor\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the test census is short: report @argus+agent#test.json is missing or below its floor 88\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Green full checks lack a required test report"
+   },
+   "metrics-report-dropped": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: census_floor: the test census is short: report @argus+agent#test.json is missing or below its floor 88\n",
+    "stdout": "{\"cause\": \"census_floor\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the test census is short: report @argus+agent#test.json is missing or below its floor 88\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Green full checks lack a required test report"
+   },
+   "metrics-reports-count-wrong": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: census_floor: the test census is short: the report count disagrees with the manifest\n",
+    "stdout": "{\"cause\": \"census_floor\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the test census is short: the report count disagrees with the manifest\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Green full checks lack a consistent report manifest"
+   },
+   "metrics-tests-failed": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: census_floor: the test census is short: tests failed\n",
+    "stdout": "{\"cause\": \"census_floor\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the test census is short: tests failed\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Green full checks lack a positive, failure-free test census"
+   },
+   "metrics-unknown-field": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Invalid metric fields)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Invalid metric fields)\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Invalid metric fields"
+   },
+   "missing-field": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Unexpected response fields)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Unexpected response fields)\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "identity missing"
+   },
+   "missing-file": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt not found\n",
+    "stdout": ""
+   },
+   "missing-metrics": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Unexpected response fields)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Unexpected response fields)\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Unexpected response fields"
+   },
+   "no-steps": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: missing_step: the receipt has no steps\n",
+    "stdout": "{\"cause\": \"missing_step\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt has no steps\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Missing or excessive step results"
+   },
+   "not-json": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not JSON (or repeats a key)\n",
+    "stdout": ""
+   },
+   "operation-bisect-argument": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: argument --operation: invalid choice: 'bisect' (choose from checks, warm)\n",
+    "stdout": ""
+   },
+   "operation-bisect-receipt": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is for operation bisect, not checks\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt is for operation bisect, not checks\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Response does not match the selected job identity"
+   },
+   "operation-warm-argument": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is for operation checks, not warm\n",
+    "stdout": ""
+   },
+   "operation-warm-receipt": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is for operation warm, not checks\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt is for operation warm, not checks\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Response does not match the selected job identity"
+   },
+   "other-commit-in-receipt": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: commit_mismatch: the receipt is for commit eeeeeeeeeeee, not 9d16abbd6160\n",
+    "stdout": "{\"cause\": \"commit_mismatch\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt is for commit eeeeeeeeeeee, not 9d16abbd6160\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Response does not match the selected job identity"
+   },
+   "other-project-in-receipt": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: project_mismatch: the receipt is for project other\n",
+    "stdout": "{\"cause\": \"project_mismatch\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt is for project other\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Response does not match the selected job identity"
+   },
+   "other-tree-in-receipt": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: tree_mismatch: the receipt is for tree eeeeeeeeeeee, not the commit's e925a54611dc\n",
+    "stdout": "{\"cause\": \"tree_mismatch\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt is for tree eeeeeeeeeeee, not the commit's e925a54611dc\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Response does not match the selected job identity"
+   },
+   "oversized": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is larger than 65536 bytes\n",
+    "stdout": ""
+   },
+   "pin-in-receipt-is-another-profile": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: pin_mismatch: the receipt was not checked against this required profile\n",
+    "stdout": "{\"cause\": \"pin_mismatch\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt was not checked against this required profile\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Response does not match the selected job identity"
+   },
+   "pin-is-null": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: pin_mismatch: the receipt was not checked against this required profile\n",
+    "stdout": "{\"cause\": \"pin_mismatch\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt was not checked against this required profile\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Response does not match the selected job identity"
+   },
+   "profile-is-another-file": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: pin_mismatch: the receipt was not checked against this required profile\n",
+    "stdout": ""
+   },
+   "profile-missing": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: the required profile not found\n",
+    "stdout": ""
+   },
+   "profile-not-json": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: the required profile is not JSON (or repeats a key)\n",
+    "stdout": ""
+   },
+   "profile-version-2": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: the required profile: required profile version must be 1\n",
+    "stdout": ""
+   },
+   "profile-without-report-floors": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: the required profile has no report floors\n",
+    "stdout": ""
+   },
+   "project-step-missing-in-a-repo": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: missing_step: the receipt lacks the install step\n",
+    "stdout": "{\"cause\": \"missing_step\", \"commit\": \"c2a92457a41f9611934b66481903d3bd4a749e00\", \"exit\": 3, \"message\": \"the receipt lacks the install step\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"5a57e18a6f7a6a75366ca9f7881e454f9672606a\"}\n"
+   },
+   "red-argus-synthetic": {
+    "exit": 1,
+    "stderr": "desktop-ci verify-receipt: red (step_failed): step install exited 1\n",
+    "stdout": "{\"cause\": \"step_failed\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 1, \"failed_step\": \"install\", \"failed_tasks\": [], \"message\": \"step install exited 1\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"red\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "ok"
+   },
+   "schema-2-receipt": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Unsupported or incomplete response)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Unsupported or incomplete response)\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Unsupported or incomplete response"
+   },
+   "schema-4-receipt": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Unsupported or incomplete response)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Unsupported or incomplete response)\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Unsupported or incomplete response"
+   },
+   "schema-4-with-carried-no-cache-table": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Unexpected response fields)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Unexpected response fields)\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Unexpected response fields"
+   },
+   "status-incomplete": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Unsupported or incomplete response)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Unsupported or incomplete response)\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Unsupported or incomplete response"
+   },
+   "step-missing-a-project-step": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: missing_step: the receipt lacks the install step\n",
+    "stdout": "{\"cause\": \"missing_step\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt lacks the install step\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Step order or identity mismatch"
+   },
+   "step-missing-application-checks": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: missing_step: the receipt lacks the application-checks step\n",
+    "stdout": "{\"cause\": \"missing_step\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt lacks the application-checks step\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Step order or identity mismatch"
+   },
+   "step-missing-last": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: missing_step: the receipt lacks the tracked-source-unchanged step\n",
+    "stdout": "{\"cause\": \"missing_step\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt lacks the tracked-source-unchanged step\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Green response omitted or failed a required check"
+   },
+   "step-missing-network-proof": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: missing_step: the receipt lacks the network-proof step\n",
+    "stdout": "{\"cause\": \"missing_step\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt lacks the network-proof step\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Step order or identity mismatch"
+   },
+   "step-missing-toolchain-verify": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: missing_step: the receipt lacks the toolchain-verify step\n",
+    "stdout": "{\"cause\": \"missing_step\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt lacks the toolchain-verify step\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Step order or identity mismatch"
+   },
+   "step-renamed": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: missing_step: the receipt lacks the install step\n",
+    "stdout": "{\"cause\": \"missing_step\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt lacks the install step\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Step order or identity mismatch"
+   },
+   "steps-out-of-order": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt's steps are not this commit's job\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"9d16abbd61602dea96e7f7c2d899f3559984718a\", \"exit\": 3, \"message\": \"the receipt's steps are not this commit's job\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"e925a54611dc8bce38c8e2ef5533010e18bada92\"}\n",
+    "writer": "refused: Step order or identity mismatch"
+   },
+   "symlink": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a regular file\n",
+    "stdout": ""
+   },
+   "unknown-argument": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: unrecognized arguments: --nope\n",
+    "stdout": ""
+   },
+   "wrong-commit-argument": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: commit_mismatch: the receipt is for commit 9d16abbd6160, not eeeeeeeeeeee\n",
+    "stdout": ""
+   },
+   "wrong-project-argument": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: project_mismatch: the receipt is for project argus\n",
+    "stdout": ""
+   },
+   "wrong-tree-in-a-repo": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: tree_mismatch: the receipt is for tree eeeeeeeeeeee, not the commit's 5a57e18a6f7a\n",
+    "stdout": "{\"cause\": \"tree_mismatch\", \"commit\": \"c2a92457a41f9611934b66481903d3bd4a749e00\", \"exit\": 3, \"message\": \"the receipt is for tree eeeeeeeeeeee, not the commit's 5a57e18a6f7a\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"5a57e18a6f7a6a75366ca9f7881e454f9672606a\"}\n"
+   }
+  },
+  "argus-red": {
+   "bad-commit-argument": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: --commit must be a full 40-hex commit id\n",
+    "stdout": ""
+   },
+   "bad-project-argument": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: --project is not a valid project name\n",
+    "stdout": ""
+   },
+   "commit-id": "c2a92457a41f9611934b66481903d3bd4a749e00",
+   "commit-the-repo-lacks": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: commit_mismatch: adc6d7ed4927 is not a commit in the repository, so its tree is unknown\n",
+    "stdout": "{\"cause\": \"commit_mismatch\", \"commit\": \"adc6d7ed4927c363fcde714d898ce6e1c9351be9\", \"exit\": 3, \"message\": \"adc6d7ed4927 is not a commit in the repository, so its tree is unknown\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\"}\n"
+   },
+   "directory": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a regular file\n",
+    "stdout": ""
+   },
+   "duplicate-key": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not JSON (or repeats a key)\n",
+    "stdout": ""
+   },
+   "empty-file": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not JSON (or repeats a key)\n",
+    "stdout": ""
+   },
+   "green-in-a-repo-that-has-the-commit": {
+    "exit": 1,
+    "stderr": "desktop-ci verify-receipt: red (step_failed): step application-checks exited 1\n",
+    "stdout": "{\"cause\": \"step_failed\", \"commit\": \"c2a92457a41f9611934b66481903d3bd4a749e00\", \"exit\": 1, \"failed_step\": \"application-checks\", \"failed_tasks\": [], \"message\": \"step application-checks exited 1\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"red\", \"tree\": \"5a57e18a6f7a6a75366ca9f7881e454f9672606a\"}\n"
+   },
+   "green-no-json-flag": {
+    "exit": 1,
+    "stderr": "desktop-ci verify-receipt: red (step_failed): step application-checks exited 1\n",
+    "stdout": ""
+   },
+   "json-list": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Unexpected response fields)\n",
+    "stdout": ""
+   },
+   "missing-file": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt not found\n",
+    "stdout": ""
+   },
+   "not-json": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not JSON (or repeats a key)\n",
+    "stdout": ""
+   },
+   "operation-bisect-argument": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: argument --operation: invalid choice: 'bisect' (choose from checks, warm)\n",
+    "stdout": ""
+   },
+   "operation-warm-argument": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is for operation checks, not warm\n",
+    "stdout": ""
+   },
+   "oversized": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is larger than 65536 bytes\n",
+    "stdout": ""
+   },
+   "profile-is-another-file": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: pin_mismatch: the receipt was not checked against this required profile\n",
+    "stdout": ""
+   },
+   "profile-missing": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: the required profile not found\n",
+    "stdout": ""
+   },
+   "profile-not-json": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: the required profile is not JSON (or repeats a key)\n",
+    "stdout": ""
+   },
+   "profile-version-2": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: the required profile: required profile version must be 1\n",
+    "stdout": ""
+   },
+   "profile-without-report-floors": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: the required profile has no report floors\n",
+    "stdout": ""
+   },
+   "project-step-missing-in-a-repo": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt's steps are not a prefix of this commit's job\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"c2a92457a41f9611934b66481903d3bd4a749e00\", \"exit\": 3, \"message\": \"the receipt's steps are not a prefix of this commit's job\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"5a57e18a6f7a6a75366ca9f7881e454f9672606a\"}\n"
+   },
+   "red": {
+    "exit": 1,
+    "stderr": "desktop-ci verify-receipt: red (step_failed): step application-checks exited 1\n",
+    "stdout": "{\"cause\": \"step_failed\", \"commit\": \"adc6d7ed4927c363fcde714d898ce6e1c9351be9\", \"exit\": 1, \"failed_step\": \"application-checks\", \"failed_tasks\": [], \"message\": \"step application-checks exited 1\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"red\", \"tree\": \"b8741b100d77e94b306fbd09e0d31c7f56a5f5a1\"}\n",
+    "writer": "ok"
+   },
+   "red-plain-output": {
+    "exit": 1,
+    "stderr": "desktop-ci verify-receipt: red (step_failed): step application-checks exited 1\n",
+    "stdout": "",
+    "writer": "ok"
+   },
+   "red-steps-do-not-show-it": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is red but its steps do not show the failure\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"adc6d7ed4927c363fcde714d898ce6e1c9351be9\", \"exit\": 3, \"message\": \"the receipt is red but its steps do not show the failure\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"b8741b100d77e94b306fbd09e0d31c7f56a5f5a1\"}\n",
+    "writer": "refused: Red outcome does not match the failing step"
+   },
+   "red-with-extra-field": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Unexpected response fields)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"adc6d7ed4927c363fcde714d898ce6e1c9351be9\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Unexpected response fields)\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"b8741b100d77e94b306fbd09e0d31c7f56a5f5a1\"}\n",
+    "writer": "refused: Unexpected response fields"
+   },
+   "red-with-malformed-metrics": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Invalid lint_s)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"adc6d7ed4927c363fcde714d898ce6e1c9351be9\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Invalid lint_s)\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"b8741b100d77e94b306fbd09e0d31c7f56a5f5a1\"}\n",
+    "writer": "refused: Invalid lint_s"
+   },
+   "red-with-thin-census-is-still-red": {
+    "exit": 1,
+    "stderr": "desktop-ci verify-receipt: red (step_failed): step application-checks exited 1\n",
+    "stdout": "{\"cause\": \"step_failed\", \"commit\": \"adc6d7ed4927c363fcde714d898ce6e1c9351be9\", \"exit\": 1, \"failed_step\": \"application-checks\", \"failed_tasks\": [], \"message\": \"step application-checks exited 1\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"red\", \"tree\": \"b8741b100d77e94b306fbd09e0d31c7f56a5f5a1\"}\n",
+    "writer": "ok"
+   },
+   "symlink": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a regular file\n",
+    "stdout": ""
+   },
+   "unknown-argument": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: unrecognized arguments: --nope\n",
+    "stdout": ""
+   },
+   "wrong-commit-argument": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: commit_mismatch: the receipt is for commit adc6d7ed4927, not eeeeeeeeeeee\n",
+    "stdout": ""
+   },
+   "wrong-project-argument": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: project_mismatch: the receipt is for project argus\n",
+    "stdout": ""
+   },
+   "wrong-tree-in-a-repo": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: tree_mismatch: the receipt is for tree eeeeeeeeeeee, not the commit's 5a57e18a6f7a\n",
+    "stdout": "{\"cause\": \"tree_mismatch\", \"commit\": \"c2a92457a41f9611934b66481903d3bd4a749e00\", \"exit\": 3, \"message\": \"the receipt is for tree eeeeeeeeeeee, not the commit's 5a57e18a6f7a\", \"operation\": \"checks\", \"project\": \"argus\", \"status\": \"invalid\", \"tree\": \"5a57e18a6f7a6a75366ca9f7881e454f9672606a\"}\n"
+   }
+  },
+  "mindhive-green": {
+   "bad-commit-argument": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: --commit must be a full 40-hex commit id\n",
+    "stdout": ""
+   },
+   "bad-project-argument": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: --project is not a valid project name\n",
+    "stdout": ""
+   },
+   "bad-task-times": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Invalid task cache status)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Invalid task cache status)\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Invalid task cache status"
+   },
+   "commit-id": "9561ba5f329ab26cd61a456cf75b882c7d3c4bf1",
+   "commit-the-repo-lacks": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: commit_mismatch: 111111111111 is not a commit in the repository, so its tree is unknown\n",
+    "stdout": "{\"cause\": \"commit_mismatch\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"111111111111 is not a commit in the repository, so its tree is unknown\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\"}\n"
+   },
+   "directory": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a regular file\n",
+    "stdout": ""
+   },
+   "duplicate-key": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not JSON (or repeats a key)\n",
+    "stdout": ""
+   },
+   "duration-too-long": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Invalid duration)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Invalid duration)\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Invalid duration"
+   },
+   "empty-file": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not JSON (or repeats a key)\n",
+    "stdout": ""
+   },
+   "exit-code-float": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Invalid check exit code)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Invalid check exit code)\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Invalid check exit code"
+   },
+   "extra-carried-field": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Unexpected response fields)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Unexpected response fields)\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Unexpected response fields"
+   },
+   "extra-field": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Unexpected response fields)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Unexpected response fields)\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Unexpected response fields"
+   },
+   "green": {
+    "exit": 0,
+    "stderr": "desktop-ci verify-receipt: green: mindhive 111111111111 job 01234567, 2147 tests\n",
+    "stdout": "{\"cause\": null, \"commit\": \"1111111111111111111111111111111111111111\", \"duration_ms\": 1175000, \"exit\": 0, \"job_id\": \"0123456789abcdef0123456789abcdef\", \"message\": \"mindhive 111111111111 job 01234567, 2147 tests\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"green\", \"tests_passed\": 2147, \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "ok"
+   },
+   "green-but-a-step-failed": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: step_failed: the receipt is green but step network-proof failed\n",
+    "stdout": "{\"cause\": \"step_failed\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt is green but step network-proof failed\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Steps continued after a fail-fast failure"
+   },
+   "green-but-failed-tasks": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: step_failed: the receipt is green but lists failed tasks\n",
+    "stdout": "{\"cause\": \"step_failed\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt is green but lists failed tasks\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Green response omitted or failed a required check"
+   },
+   "green-in-a-repo-that-has-the-commit": {
+    "exit": 0,
+    "stderr": "desktop-ci verify-receipt: green: mindhive 9561ba5f329a job 01234567, 2147 tests\n",
+    "stdout": "{\"cause\": null, \"commit\": \"9561ba5f329ab26cd61a456cf75b882c7d3c4bf1\", \"duration_ms\": 1175000, \"exit\": 0, \"job_id\": \"0123456789abcdef0123456789abcdef\", \"message\": \"mindhive 9561ba5f329a job 01234567, 2147 tests\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"green\", \"tests_passed\": 2147, \"tree\": \"9d1ae52bc898d6ba114791ff4fb1c77faf973c01\"}\n"
+   },
+   "green-no-json-flag": {
+    "exit": 0,
+    "stderr": "desktop-ci verify-receipt: green: mindhive 111111111111 job 01234567, 2147 tests\n",
+    "stdout": ""
+   },
+   "green-plain-output": {
+    "exit": 0,
+    "stderr": "desktop-ci verify-receipt: green: mindhive 111111111111 job 01234567, 2147 tests\n",
+    "stdout": "",
+    "writer": "ok"
+   },
+   "green-with-task-times": {
+    "exit": 0,
+    "stderr": "desktop-ci verify-receipt: green: mindhive 111111111111 job 01234567, 2147 tests\n",
+    "stdout": "{\"cause\": null, \"commit\": \"1111111111111111111111111111111111111111\", \"duration_ms\": 1175000, \"exit\": 0, \"job_id\": \"0123456789abcdef0123456789abcdef\", \"message\": \"mindhive 111111111111 job 01234567, 2147 tests\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"green\", \"tests_passed\": 2147, \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "ok"
+   },
+   "job-id-malformed": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Invalid job_id identity)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Invalid job_id identity)\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Invalid job_id identity"
+   },
+   "json-list": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Unexpected response fields)\n",
+    "stdout": ""
+   },
+   "metrics-below-the-floor": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: census_floor: the test census is short: 10 tests passed, the floor is 1000\n",
+    "stdout": "{\"cause\": \"census_floor\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the test census is short: 10 tests passed, the floor is 1000\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Green full checks lack a consistent report manifest"
+   },
+   "metrics-critical-skipped": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: census_floor: the test census is short: a critical suite was skipped\n",
+    "stdout": "{\"cause\": \"census_floor\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the test census is short: a critical suite was skipped\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Green full checks lack a positive, failure-free test census"
+   },
+   "metrics-failed-test-listed": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: census_floor: the test census is short: failed tests are listed\n",
+    "stdout": "{\"cause\": \"census_floor\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the test census is short: failed tests are listed\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Green full checks lack a positive, failure-free test census"
+   },
+   "metrics-manifest-does-not-add-up": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: census_floor: the test census is short: the report manifest does not add up to the test count\n",
+    "stdout": "{\"cause\": \"census_floor\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the test census is short: the report manifest does not add up to the test count\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Green full checks lack a consistent report manifest"
+   },
+   "metrics-negative-count": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Invalid tests_pending)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Invalid tests_pending)\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Invalid tests_pending"
+   },
+   "metrics-no-manifest": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: census_floor: the test census is short: no report manifest\n",
+    "stdout": "{\"cause\": \"census_floor\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the test census is short: no report manifest\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Green full checks lack a consistent report manifest"
+   },
+   "metrics-no-timing": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: census_floor: the test census is short: the lint phase left no timing\n",
+    "stdout": "{\"cause\": \"census_floor\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the test census is short: the lint phase left no timing\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Green full checks omitted a phase or test census"
+   },
+   "metrics-report-at-zero": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: census_floor: the test census is short: report ++#test:scripts.json is missing or below its floor 1\n",
+    "stdout": "{\"cause\": \"census_floor\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the test census is short: report ++#test:scripts.json is missing or below its floor 1\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Green full checks lack a required test report"
+   },
+   "metrics-report-dropped": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: census_floor: the test census is short: report ++#test:scripts.json is missing or below its floor 1\n",
+    "stdout": "{\"cause\": \"census_floor\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the test census is short: report ++#test:scripts.json is missing or below its floor 1\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Green full checks lack a required test report"
+   },
+   "metrics-reports-count-wrong": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: census_floor: the test census is short: the report count disagrees with the manifest\n",
+    "stdout": "{\"cause\": \"census_floor\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the test census is short: the report count disagrees with the manifest\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Green full checks lack a consistent report manifest"
+   },
+   "metrics-tests-failed": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: census_floor: the test census is short: tests failed\n",
+    "stdout": "{\"cause\": \"census_floor\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the test census is short: tests failed\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Green full checks lack a positive, failure-free test census"
+   },
+   "metrics-unknown-field": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Invalid metric fields)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Invalid metric fields)\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Invalid metric fields"
+   },
+   "missing-field": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Unexpected response fields)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Unexpected response fields)\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "identity missing"
+   },
+   "missing-file": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt not found\n",
+    "stdout": ""
+   },
+   "missing-metrics": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Unexpected response fields)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Unexpected response fields)\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Unexpected response fields"
+   },
+   "no-steps": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: missing_step: the receipt has no steps\n",
+    "stdout": "{\"cause\": \"missing_step\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt has no steps\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Missing or excessive step results"
+   },
+   "not-json": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not JSON (or repeats a key)\n",
+    "stdout": ""
+   },
+   "operation-bisect-argument": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: argument --operation: invalid choice: 'bisect' (choose from checks, warm)\n",
+    "stdout": ""
+   },
+   "operation-bisect-receipt": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is for operation bisect, not checks\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt is for operation bisect, not checks\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Response does not match the selected job identity"
+   },
+   "operation-warm-argument": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is for operation checks, not warm\n",
+    "stdout": ""
+   },
+   "operation-warm-receipt": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is for operation warm, not checks\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt is for operation warm, not checks\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Response does not match the selected job identity"
+   },
+   "other-commit-in-receipt": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: commit_mismatch: the receipt is for commit eeeeeeeeeeee, not 111111111111\n",
+    "stdout": "{\"cause\": \"commit_mismatch\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt is for commit eeeeeeeeeeee, not 111111111111\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Response does not match the selected job identity"
+   },
+   "other-project-in-receipt": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: project_mismatch: the receipt is for project other\n",
+    "stdout": "{\"cause\": \"project_mismatch\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt is for project other\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Response does not match the selected job identity"
+   },
+   "other-tree-in-receipt": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: tree_mismatch: the receipt is for tree eeeeeeeeeeee, not the commit's 222222222222\n",
+    "stdout": "{\"cause\": \"tree_mismatch\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt is for tree eeeeeeeeeeee, not the commit's 222222222222\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Response does not match the selected job identity"
+   },
+   "oversized": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is larger than 65536 bytes\n",
+    "stdout": ""
+   },
+   "pin-in-receipt-is-another-profile": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: pin_mismatch: the receipt was not checked against this required profile\n",
+    "stdout": "{\"cause\": \"pin_mismatch\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt was not checked against this required profile\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Response does not match the selected job identity"
+   },
+   "pin-is-null": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: pin_mismatch: the receipt was not checked against this required profile\n",
+    "stdout": "{\"cause\": \"pin_mismatch\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt was not checked against this required profile\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Response does not match the selected job identity"
+   },
+   "profile-is-another-file": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: pin_mismatch: the receipt was not checked against this required profile\n",
+    "stdout": ""
+   },
+   "profile-missing": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: the required profile not found\n",
+    "stdout": ""
+   },
+   "profile-not-json": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: the required profile is not JSON (or repeats a key)\n",
+    "stdout": ""
+   },
+   "profile-version-2": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: the required profile: required profile version must be 1\n",
+    "stdout": ""
+   },
+   "profile-without-report-floors": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: the required profile has no report floors\n",
+    "stdout": ""
+   },
+   "project-step-missing-in-a-repo": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: missing_step: the receipt lacks the frozen-install step\n",
+    "stdout": "{\"cause\": \"missing_step\", \"commit\": \"9561ba5f329ab26cd61a456cf75b882c7d3c4bf1\", \"exit\": 3, \"message\": \"the receipt lacks the frozen-install step\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"9d1ae52bc898d6ba114791ff4fb1c77faf973c01\"}\n"
+   },
+   "red-mindhive": {
+    "exit": 1,
+    "stderr": "desktop-ci verify-receipt: red (step_failed): step application-checks exited 1\n",
+    "stdout": "{\"cause\": \"step_failed\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 1, \"failed_step\": \"application-checks\", \"failed_tasks\": [], \"message\": \"step application-checks exited 1\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"red\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "ok"
+   },
+   "schema-2-receipt": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Unsupported or incomplete response)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Unsupported or incomplete response)\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Unsupported or incomplete response"
+   },
+   "schema-4-receipt": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Unsupported or incomplete response)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Unsupported or incomplete response)\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Unsupported or incomplete response"
+   },
+   "schema-4-with-carried-no-cache-table": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Unexpected response fields)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Unexpected response fields)\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Unexpected response fields"
+   },
+   "status-incomplete": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a well-formed schema 3 result (Unsupported or incomplete response)\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt is not a well-formed schema 3 result (Unsupported or incomplete response)\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Unsupported or incomplete response"
+   },
+   "step-missing-a-project-step": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: missing_step: the receipt lacks the frozen-install step\n",
+    "stdout": "{\"cause\": \"missing_step\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt lacks the frozen-install step\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Step order or identity mismatch"
+   },
+   "step-missing-application-checks": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: missing_step: the receipt lacks the application-checks step\n",
+    "stdout": "{\"cause\": \"missing_step\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt lacks the application-checks step\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Step order or identity mismatch"
+   },
+   "step-missing-last": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: missing_step: the receipt lacks the tracked-source-unchanged step\n",
+    "stdout": "{\"cause\": \"missing_step\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt lacks the tracked-source-unchanged step\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Green response omitted or failed a required check"
+   },
+   "step-missing-network-proof": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: missing_step: the receipt lacks the network-proof step\n",
+    "stdout": "{\"cause\": \"missing_step\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt lacks the network-proof step\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Step order or identity mismatch"
+   },
+   "step-missing-toolchain-verify": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: missing_step: the receipt lacks the toolchain-verify step\n",
+    "stdout": "{\"cause\": \"missing_step\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt lacks the toolchain-verify step\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Step order or identity mismatch"
+   },
+   "step-renamed": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: missing_step: the receipt lacks the frozen-install step\n",
+    "stdout": "{\"cause\": \"missing_step\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt lacks the frozen-install step\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Step order or identity mismatch"
+   },
+   "steps-out-of-order": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt's steps are not this commit's job\n",
+    "stdout": "{\"cause\": \"schema\", \"commit\": \"1111111111111111111111111111111111111111\", \"exit\": 3, \"message\": \"the receipt's steps are not this commit's job\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"2222222222222222222222222222222222222222\"}\n",
+    "writer": "refused: Step order or identity mismatch"
+   },
+   "symlink": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: schema: the receipt is not a regular file\n",
+    "stdout": ""
+   },
+   "unknown-argument": {
+    "exit": 2,
+    "stderr": "desktop-ci verify-receipt: usage: unrecognized arguments: --nope\n",
+    "stdout": ""
+   },
+   "wrong-commit-argument": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: commit_mismatch: the receipt is for commit 111111111111, not eeeeeeeeeeee\n",
+    "stdout": ""
+   },
+   "wrong-project-argument": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: project_mismatch: the receipt is for project mindhive\n",
+    "stdout": ""
+   },
+   "wrong-tree-in-a-repo": {
+    "exit": 3,
+    "stderr": "desktop-ci verify-receipt: tree_mismatch: the receipt is for tree eeeeeeeeeeee, not the commit's 9d1ae52bc898\n",
+    "stdout": "{\"cause\": \"tree_mismatch\", \"commit\": \"9561ba5f329ab26cd61a456cf75b882c7d3c4bf1\", \"exit\": 3, \"message\": \"the receipt is for tree eeeeeeeeeeee, not the commit's 9d1ae52bc898\", \"operation\": \"checks\", \"project\": \"mindhive\", \"status\": \"invalid\", \"tree\": \"9d1ae52bc898d6ba114791ff4fb1c77faf973c01\"}\n"
+   }
+  }
+ }
+}

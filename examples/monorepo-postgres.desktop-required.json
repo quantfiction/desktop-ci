@@ -1,0 +1,18 @@
+{
+  "census": "preflight-history",
+  "critical_suite_pattern": "(^|[-_.])(auth|migration)([-_.]|$)",
+  "min_tests_passed": 1000,
+  "phases": [
+    "lint",
+    "typecheck",
+    "test"
+  ],
+  "required_reports": {
+    "++#test:scripts.json": 1,
+    "@example+api#test.json": 1,
+    "@example+api#test:db.json": 1,
+    "@example+shared#test.json": 1,
+    "@example+web#test.json": 1
+  },
+  "version": 1
+}
