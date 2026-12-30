@@ -54,3 +54,17 @@ guest key and pinned `known_hosts`.
 The trust boundary is the point: no production secrets on the VM, only the
 commit's tracked tree goes out, only a validated result comes back, and an
 unavailable desktop fails visibly with no local fallback.
+
+## Before you push
+
+This repository is public, and a pushed commit stays public. In a clone you push from, install the check once:
+
+```bash
+python3 scripts/pre_push.py install
+```
+
+Every push then reads each new commit (files, file names, message, author and committer) and is refused if it holds a
+value of yours: `host`, `runner_id`, `guest`, `hostname` or an `unreachable` address from the config file, a name listed
+in `~/.config/desktop-ci/private-names.txt` (one per line), an email address other than a noreply or example one, or
+your home path. All five settings and the names file must be there, or nothing is pushed. The search is literal, so
+still read the diff.
