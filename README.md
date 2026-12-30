@@ -31,12 +31,12 @@ mise run test                                                     # this repo's 
 - **One lock** per machine keeps jobs from colliding across repos and agents; an optional cache keeps repeat runs
   fast; a nightly cold run catches cache drift.
 
-Set the desktop coordinates before the first run (they have no defaults):
+Set the desktop and guest coordinates before the first run (they have no defaults):
 
 ```toml
 # ~/.config/desktop-ci/config.toml
 host = "user@desktop-host"            # Tailscale SSH target
-runner_id = "<desktop product_uuid>"  # cat /sys/class/dmi/id/product_uuid on the host
+runner_id = "<guest VM product_uuid>" # sudo cat /sys/class/dmi/id/product_uuid inside the guest VM
 guest = "ci-admin@<guest address>"
 ```
 

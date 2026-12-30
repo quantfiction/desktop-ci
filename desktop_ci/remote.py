@@ -104,7 +104,7 @@ GUEST_FILES = {'worker.py': HERE / 'guest' / 'worker.py',
                'cache_server.py': HERE / 'guest' / 'cache_server.py',
                'cache_promote.py': HERE / 'guest' / 'cache_promote.py'}
 DEFAULTS = {'hostname': 'desktop-ci', 'broker_dir': 'desktop-ci-provision'}
-REQUIRED = {'host': 'user@desktop-host (Tailscale SSH target)', 'runner_id': 'the desktop host product_uuid (a UUID)',
+REQUIRED = {'host': 'user@desktop-host (Tailscale SSH target)', 'runner_id': 'the guest VM product_uuid (a UUID)',
             'guest': 'user@guest-address'}
 EXIT_GREEN, EXIT_RED, EXIT_USAGE, EXIT_UNAVAILABLE = 0, 1, 2, 3
 TASK_ID = re.compile(r'(//|@?[a-z0-9._-]+(/[a-z0-9._-]+)?)#[a-z0-9:_-]+')
