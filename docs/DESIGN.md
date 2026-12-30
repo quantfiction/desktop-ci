@@ -136,6 +136,16 @@ same code, and the controller rejects a result whose steps differ. MindHive's
 gate rows read `application-checks` timing and `steps[-1].name`, so those
 names are fixed.
 
+`network-proof` runs as the project account in the job namespace. The test
+services must answer, and these must not: two public addresses, two loopback
+ports, and every `[IP address, port]` pair of the caller's `unreachable` list
+(the VM's host, its other addresses, the LAN). That list is private and lives
+only in the caller's `~/.config/desktop-ci/config.toml` (or
+`DESKTOP_CI_UNREACHABLE`). A job without it is refused before anything is sent
+(exit 2), and the guest refuses it again. The list travels in the request, which
+the guest keeps in the job's root-only directory; no receipt, step log, error
+message or ledger shows an entry.
+
 ## Networked steps
 
 `toolchain-install` and `network = true` setup steps run on the guest's own

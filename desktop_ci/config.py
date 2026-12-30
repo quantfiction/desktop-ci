@@ -10,6 +10,7 @@ Everything here is data validation. Nothing runs a command.
 from __future__ import annotations
 
 import hashlib
+import ipaddress
 import json
 import re
 from typing import Any
@@ -58,6 +59,7 @@ PATHSPEC = re.compile(r'[A-Za-z0-9@+_*][A-Za-z0-9@+._*-]*(/[A-Za-z0-9@+_*][A-Za-
 MAX_FORCE_PATHS = 32
 MAX_PATHSPEC = 200
 MAX_CARRIED = 64  # protocol.MAX_REPORTS: a result carries at most as many reports as it can list
+MAX_UNREACHABLE = 16
 MAX_UNFORCED_AGE_HOURS = 720  # 30 days; the ledger-side bound on how old the newest forced green may be (ledger.Ledger.decide)
 MAX_UNFORCED_GREENS = 20  # ledger.MAX_HISTORY: the history cannot show a forced green further back, so a larger limit is never reached
 MAX_FORCED_ENV = 8
@@ -382,6 +384,29 @@ def validate(raw: Any) -> dict:
                     _fail(f'cache.{key} would override a job_database export')
                 config['cache'][key] = dict(sorted(extra.items()))
     return config
+
+
+def validate_unreachable(value: Any) -> list:
+    """The private addresses a job must prove it cannot reach: a non-empty list of [IP address, port].
+
+    Names are refused: the proof runs without DNS, so a name would count as blocked whatever the network allows.
+    An error names an entry by its position and never shows it, because the addresses are private."""
+    if type(value) is not list or not 1 <= len(value) <= MAX_UNREACHABLE:
+        _fail(f'unreachable must be a list of 1 to {MAX_UNREACHABLE} [IP address, port] pairs')
+    seen = set()
+    for number, entry in enumerate(value, 1):
+        if not (type(entry) is list and len(entry) == 2 and type(entry[0]) is str and type(entry[1]) is int
+                and 1 <= entry[1] <= 65535):
+            _fail(f'unreachable entry {number} is not an [IP address, port] pair')
+        if '%' in entry[0]:  # an unknown zone fails in the resolver, which the proof would take for a blocked target
+            _fail(f'unreachable entry {number} has a zone suffix (%), which is not supported')
+        try:
+            seen.add((ipaddress.ip_address(entry[0]), entry[1]))
+        except ValueError:
+            raise ConfigError(f'unreachable entry {number} is not an IP address') from None
+    if len(seen) != len(value):
+        _fail('unreachable names an address and port twice')
+    return value
 
 
 def validate_required(raw: Any) -> dict:

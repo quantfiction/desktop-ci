@@ -2,8 +2,11 @@
 reachable and nothing else is (public, LAN, tailnet, host SSH, production DB
 port, Docker).
 
-The expected services arrive as JSON in DESKTOP_CI_PROOF:
-  {"tcp": [ports], "http": [urls], "pg_runner": {"port", "role", "password"} | null}
+The expected services, and the private addresses that must be unreachable (from
+the controller's own config; never written here), arrive as JSON in
+DESKTOP_CI_PROOF:
+  {"tcp": [ports], "http": [urls], "pg_runner": {"port", "role", "password"} | null,
+   "unreachable": [[ip, port]]}
 Prints one JSON proof object; the worker requires an exact match.
 """
 import json,os,socket,subprocess,urllib.request
@@ -23,9 +26,10 @@ if runner:
  assert r.returncode==0 and r.stdout.strip()=='t'
 blocked=0
 own=set(spec['tcp'])
-for host,port in [('1.1.1.1',443),('2606:4700:4700::1111',443),('192.168.122.1',22),('100.64.0.1',22),('192.168.1.1',22),('127.0.0.1',22),('127.0.0.1',5433)]:
+for host,port in [('1.1.1.1',443),('2606:4700:4700::1111',443),('127.0.0.1',22),('127.0.0.1',5433)]+spec['unreachable']:
  try:
   s=socket.create_connection((host,port),timeout=1);s.close()
+ except socket.gaierror:raise  # a target that cannot be resolved was never tried
  except OSError:blocked+=1
  else:raise RuntimeError('Unexpected non-test-service connectivity')
 s=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)

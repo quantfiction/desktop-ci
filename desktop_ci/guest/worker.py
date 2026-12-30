@@ -63,6 +63,7 @@ FILES = ('worker.py', 'network.py', 'network_proof.py', 'receiver.py', 'ci_confi
          'cache_server.py', 'cache_promote.py')
 FULL_CHECKS = ('checks', 'warm')
 CARRY_RESTORE_BYTES = 100 * 10**6  # what one restore may print (cache_promote.MAX_RESTORE plus its envelopes)
+FIXED_BLOCKED_TARGETS = 4  # what network_proof.py tests besides the request's list: two public, two loopback
 RESULT_LIMIT = 65536  # protocol.MAX_RESULT_BYTES (the guest does not ship protocol.py; a test keeps them equal)
 RUNS_ROOT = '/tmp/preflight-runs'  # the project's private /tmp, bound by the job's unit
 TASK_ID = re.compile(r'(//|@?[a-z0-9._-]+(/[a-z0-9._-]+)?)#[a-z0-9:_-]+')
@@ -180,6 +181,7 @@ def load(root):
     assert Path('/etc/hostname').read_text().strip() == request['hostname']
     runner = Path('/sys/class/dmi/id/product_uuid').read_text().strip().lower()
     assert request['runner_id'] == runner
+    check_unreachable(request)
     config = ci_config.validate(request['config'])  # the raw tables; same code, same normalized result
     assert request['operation'] in ci_config.OPERATIONS
     check_request_binding(request, config)
@@ -192,6 +194,14 @@ def load(root):
     assert request['profile_sha256'] == profile_sha256(hashes, config['project'], config['toolchain']['pins'])
     configure_for(config, request['profile_sha256'])
     return request, config
+
+
+def check_unreachable(request):
+    """The guest refuses a job that does not say what must be unreachable, whatever the controller did."""
+    try:
+        ci_config.validate_unreachable(request.get('unreachable'))
+    except ci_config.ConfigError as error:
+        raise AssertionError(str(error)) from None  # its messages never show an address
 
 
 def configure_for(config, profile):
@@ -1035,13 +1045,14 @@ def inside(root):
     try:
         spec = {'tcp': ports, 'http': runtime['http'], 'pg_runner': (
             {'port': job_db['port'], 'role': job_db['runner_role'], 'password': guest[job_db['runner_password_env']]}
-            if job_db else None)}
-        proof = job.require('network-proof', ['/usr/bin/python3', '-B', '-c', (root / 'network_proof.py').read_text()],
+            if job_db else None), 'unreachable': request['unreachable']}
+        # Isolated: its cwd is the job's checkout, which must not supply a module to the proof.
+        proof = job.require('network-proof', ['/usr/bin/python3', *ISOLATED, '-c', (root / 'network_proof.py').read_text()],
                             env | {'DESKTOP_CI_PROOF': json.dumps(spec)}, REPO, timeout=60, inside=True)
         assert json.loads(proof.read_text()) == {
             'tcpReachable': sorted(ports), 'httpOk': len(runtime['http']), 'pgRunnerNonSuperuser': bool(job_db),
-            'blockedTargets': 7, 'dockerSocketDenied': True, 'noCapabilities': True, 'noSupplementalGroups': True,
-            'noNewPrivileges': True}
+            'blockedTargets': FIXED_BLOCKED_TARGETS + len(request['unreachable']), 'dockerSocketDenied': True,
+            'noCapabilities': True, 'noSupplementalGroups': True, 'noNewPrivileges': True}
         if job_db:
             starttime = Path('/proc/self/stat').read_text().rsplit(')', 1)[1].split()[19]
             prefix = config['project'].replace('-', '_')

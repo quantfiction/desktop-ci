@@ -31,7 +31,42 @@ from tests.test_receipt_v4_census import task  # noqa: F401  (shared fixtures mo
 
 GOLDEN = json.loads((harness.ROOT / 'tests' / 'golden' / 'old-receipts.json').read_text())
 
+# The machine-wide serialization that callers outside this repo rely on, as it must stay in remote.py.
+LOCK_PATHS = r"""def lock_paths(extra: list[str]) -> list[Path]:
+    state = Path(os.environ.get('XDG_STATE_HOME') or Path.home() / '.local' / 'state') / 'desktop-ci'
+    paths = [state / 'desktop.lock']
+    more = list(extra)
+    for name in ('DESKTOP_CI_LOCKS', 'BATCH_GATE_DESKTOP_LOCK'):
+        more += [p for p in os.environ.get(name, '').split(':') if p]
+    return paths + sorted({Path(p).resolve() for p in more})
+
+
+"""
+JOB_LOCK_LOOP = r"""    held = []
+    try:
+        for path in lock_paths(args.lock):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            lock = open(path, 'a')
+            held.append(lock)
+            say(f'waiting for the desktop lock ({path})')
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        return run_locked("""
+WIPE_LOCK_LOOP = r"""        for path in lock_paths(args.lock):  # the same machine-wide locks a job takes, in the same order
+            path.parent.mkdir(parents=True, exist_ok=True)
+            lock = open(path, 'a')
+            held.append(lock)
+            say(f'waiting for the desktop lock ({path})')
+            fcntl.flock(lock, fcntl.LOCK_EX)
+"""
+
+
 class Checklist(unittest.TestCase):
+    def test_1_lock_paths_and_the_acquire_loop_are_byte_unchanged(self):
+        import inspect
+        source_text = inspect.getsource(remote)
+        for block in (LOCK_PATHS, JOB_LOCK_LOOP, WIPE_LOCK_LOOP):
+            self.assertIn(block, source_text)
+
     def test_2_the_ledger_work_is_only_reached_through_a_cache_table(self):
         import inspect
         source_text = inspect.getsource(remote.run_locked)

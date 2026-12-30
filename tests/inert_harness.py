@@ -30,6 +30,7 @@ from tests.helpers import ROOT, load_module, project_config, sample_config
 JOB = '1' * 32
 COMMIT, TREE = 'c' * 40, 'd' * 40
 PROFILE = 'a' * 64
+UNREACHABLE = [['192.0.2.1', 22], ['198.51.100.1', 22], ['203.0.113.1', 22]]  # documentation ranges
 NO_POLICY = {'persistent_ports': [], 'postgres_majors': []}
 
 
@@ -72,7 +73,7 @@ def load_worker_file(path, name):
 def proof_answer(env):
     spec = json.loads(env['DESKTOP_CI_PROOF'])
     return {'tcpReachable': sorted(spec['tcp']), 'httpOk': len(spec['http']), 'pgRunnerNonSuperuser': bool(spec['pg_runner']),
-            'blockedTargets': 7, 'dockerSocketDenied': True, 'noCapabilities': True, 'noSupplementalGroups': True,
+            'blockedTargets': 4 + len(spec['unreachable']), 'dockerSocketDenied': True, 'noCapabilities': True, 'noSupplementalGroups': True,
             'noNewPrivileges': True}
 
 
@@ -92,6 +93,7 @@ def run_job(worker_file, scenario, scratch, patches=None, name='scripted_worker'
                 'pack_sha256': hashlib.sha256(pack).hexdigest()}
     request = {'job_id': JOB, 'nonce': 'b' * 64, 'operation': operation, 'task': scenario.get('task'),
                'runner_id': '12345678-1234-1234-1234-123456789abc', 'hostname': 'scripted', 'config': {},
+               'unreachable': scenario.get('unreachable', UNREACHABLE),
                'project': config['project'], 'required': scenario.get('required'),
                'required_sha256': 'f' * 64 if scenario.get('required') else None, 'manifest': manifest,
                'pack_base64': base64.b64encode(pack).decode(), 'profile_sha256': PROFILE, 'code_sha256': {}}

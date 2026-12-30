@@ -63,6 +63,9 @@ Configuration (environment; ~/.config/desktop-ci/config.toml has the same keys):
     DESKTOP_CI_HOSTNAME    The guest's hostname (checked by the worker)
     DESKTOP_CI_BROKER_DIR  Directory on the desktop (under $HOME) holding the
                            guest key and pinned known_hosts
+    DESKTOP_CI_UNREACHABLE The private addresses every job must prove it cannot
+                           reach, as [["IP address", port], ...] (JSON; in
+                           config.toml the key is unreachable)
     BATCH_GATE_DESKTOP_HOST / _RUNNER_ID are still read as fallbacks.
 """
 from __future__ import annotations
@@ -368,6 +371,33 @@ def settings() -> dict[str, str]:
     return values
 
 
+def unreachable_targets() -> list:
+    """The private addresses a job must prove it cannot reach, checked here as they are read.
+
+    No default: an address that does not exist would count as blocked, so an invented list would prove nothing.
+    Errors never show an entry."""
+    text = os.environ.get('DESKTOP_CI_UNREACHABLE')
+    if text:
+        try:
+            value = json.loads(text)
+        except ValueError:
+            usage('DESKTOP_CI_UNREACHABLE is not valid JSON')
+    else:
+        value = user_config().get('unreachable')
+    if value is None:
+        usage('set unreachable = [["IP address", port], ...] (what a job must not reach) as a top-level key in'
+              ' ~/.config/desktop-ci/config.toml or the DESKTOP_CI_UNREACHABLE environment variable')
+    try:
+        return project_config.validate_unreachable(value)
+    except project_config.ConfigError as exc:
+        usage(str(exc))
+
+
+def job_settings() -> dict:
+    """settings() plus what only a job needs (`logs` and `cache wipe` run no job)."""
+    return {**settings(), 'unreachable': unreachable_targets()}
+
+
 def broker(conf: dict[str, str], command: str, timeout: int) -> str:
     code = (BROKER.replace('BROKER_DIR', repr(conf['broker_dir'])).replace('GUEST', repr(conf['guest']))
             .replace('COMMAND', repr(command)).replace('TIMEOUT', str(timeout)))
@@ -467,7 +497,7 @@ def lock_paths(extra: list[str]) -> list[Path]:
 
 
 def run(args: argparse.Namespace) -> int:
-    conf = settings()
+    conf = job_settings()
     repo = Path(args.repo).resolve()
     commit = resolve_commit(repo, args.commit)
     bound = bound_project(repo, args.project)
@@ -540,7 +570,8 @@ def run_job(args, conf, repo, commit, config, raw_config, files, profile, hashes
     job = cache.job_id if cache else uuid.uuid4().hex
     request = {'job_id': job, 'nonce': uuid.uuid4().hex + uuid.uuid4().hex, 'operation': args.operation,
                'task': args.task if args.operation == 'bisect' else None, 'runner_id': conf['runner_id'],
-               'hostname': conf['hostname'], 'config': raw_config, 'project': bound,
+               'hostname': conf['hostname'], 'unreachable': conf['unreachable'], 'config': raw_config,
+               'project': bound,
                'required': required, 'required_sha256': required_sha,
                'manifest': manifest, 'pack_base64': base64.b64encode(pack).decode('ascii'),
                'profile_sha256': profile, 'code_sha256': hashes,

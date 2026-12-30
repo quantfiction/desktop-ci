@@ -38,10 +38,18 @@ Set the desktop and guest coordinates before the first run (they have no default
 host = "user@desktop-host"            # Tailscale SSH target
 runner_id = "<guest VM product_uuid>" # sudo cat /sys/class/dmi/id/product_uuid inside the guest VM
 guest = "ci-admin@<guest address>"
+# What a job must prove it cannot reach: the VM's host, its other addresses, the LAN's router (IP addresses only).
+unreachable = [["<IP address>", 22]]
 ```
 
-or `DESKTOP_CI_HOST`, `DESKTOP_CI_RUNNER_ID`, `DESKTOP_CI_GUEST`. See `docs/DESIGN.md` for the trust boundary and the
+or `DESKTOP_CI_HOST`, `DESKTOP_CI_RUNNER_ID`, `DESKTOP_CI_GUEST`, `DESKTOP_CI_UNREACHABLE` (JSON). Keep these keys
+above any `[table]` in the file. Without the `unreachable` list no job is sent. See `docs/DESIGN.md` for the trust boundary and the
 guest setup, and `docs/host-reboot.md` for keeping the VM up.
+
+Two more settings have neutral defaults, so an existing installation must set them to the names it already uses:
+`hostname` (`DESKTOP_CI_HOSTNAME`, default `desktop-ci`), the guest's hostname, and `broker_dir`
+(`DESKTOP_CI_BROKER_DIR`, default `desktop-ci-provision`), the directory under `$HOME` on the desktop that holds the
+guest key and pinned `known_hosts`.
 
 The trust boundary is the point: no production secrets on the VM, only the
 commit's tracked tree goes out, only a validated result comes back, and an

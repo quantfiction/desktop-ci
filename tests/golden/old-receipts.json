@@ -504,7 +504,8 @@
     "required",
     "required_sha256",
     "runner_id",
-    "task"
+    "task",
+    "unreachable"
    ],
    "request_task_operation": [
     "checks",
@@ -648,7 +649,8 @@
     "required",
     "required_sha256",
     "runner_id",
-    "task"
+    "task",
+    "unreachable"
    ],
    "request_task_operation": [
     "checks",
@@ -808,7 +810,8 @@
     "required",
     "required_sha256",
     "runner_id",
-    "task"
+    "task",
+    "unreachable"
    ],
    "request_task_operation": [
     "checks",
@@ -951,7 +954,8 @@
     "required",
     "required_sha256",
     "runner_id",
-    "task"
+    "task",
+    "unreachable"
    ],
    "request_task_operation": [
     "checks",
@@ -1062,7 +1066,8 @@
     "required",
     "required_sha256",
     "runner_id",
-    "task"
+    "task",
+    "unreachable"
    ],
    "request_task_operation": [
     "checks",

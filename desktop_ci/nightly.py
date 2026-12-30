@@ -246,6 +246,7 @@ def main(argv: list[str], *, run=None, now_fn=datetime.now, sleep=time.sleep, cl
         window = parse_between(args.between)
     except ValueError as error:
         remote.usage(str(error))
+    conf = remote.job_settings()  # refused here, before the locks, the ledger and the export
     repo = Path(args.repo).resolve()
     commit = tip_of(repo, args.branch)
     if commit is None:
@@ -304,7 +305,7 @@ def main(argv: list[str], *, run=None, now_fn=datetime.now, sleep=time.sleep, cl
                     return str(why)
                 return None
 
-            report = (run or cachejob.run)(job, remote.run_job, (remote.settings(), repo, commit, config, raw_config, files,
+            report = (run or cachejob.run)(job, remote.run_job, (conf, repo, commit, config, raw_config, files,
                                                                profile, hashes, seconds, bound, required, required_sha),
                                            defer=True, gate=gate)
             if getattr(report, 'refused', None):
