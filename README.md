@@ -63,8 +63,10 @@ This repository is public, and a pushed commit stays public. In a clone you push
 python3 scripts/pre_push.py install
 ```
 
-Every push then reads each new commit (files, file names, message, author and committer) and is refused if it holds a
+Every push then reads each commit it may send (files, file names, message, author and committer) and is refused if it holds a
 value of yours: `host`, `runner_id`, `guest`, `hostname` or an `unreachable` address from the config file, a name listed
 in `~/.config/desktop-ci/private-names.txt` (one per line), an email address other than a noreply or example one, or
-your home path. All five settings and the names file must be there, or nothing is pushed. The search is literal, so
+your home path. It leaves out only what the remote names as already there for the refs being pushed, so a new branch or
+tag reads the whole history. A host name counts in contents as a word of its own, not as part of a longer name or of a
+path; in branch, tag and file names it is refused anywhere. All five settings and the names file must be there, or nothing is pushed. The search is literal, so
 still read the diff.

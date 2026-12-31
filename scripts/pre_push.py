@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Refuses a push that would publish a private value. What is pushed to a public repo stays public, so every new commit
-is read: its files, file names, message, author and committer, and the names of the ref and of annotated tags.
+"""Refuses a push that would publish a private value. What is pushed to a public repo stays public, so every commit the
+push may send is read: its files, file names, message, author and committer, and the names of the ref and of annotated
+tags. Only what the remote itself named for this push is left out; the clone's tracking refs can be out of date.
 
     python3 scripts/pre_push.py install     puts the hook in this clone
     (git runs it as: pre_push.py REMOTE URL, with the refs on stdin)
@@ -108,16 +109,18 @@ def searcher():
         addresses.add(found[0])
         if found[0].version == 4 and found[0].is_private:  # and its subnet, written out
             addresses.add(ipaddress.ip_network(f'{found[0]}/24', strict=False).network_address)
-    # A host name counts as a word of its own: a longer name or a directory of a path that contains it is not the host.
+    # In contents a host name counts as a word of its own: a longer name or a directory of a path that contains it is not
+    # the host. A branch, tag or file name is refused if it holds the host name anywhere.
+    host_part = re.compile('|'.join(map(re.escape, host_names)), re.I)
     host_word = re.compile('|'.join(r'(?<![a-z0-9_-])(?<![a-z0-9_.-]/)' + re.escape(name) + r'(?![a-z0-9_-])'
                                     for name in host_names), re.I)
     runner_id = coordinates['runner_id']
     runner = re.compile(f'{re.escape(runner_id)}|{re.escape(runner_id.replace("-", ""))}', re.I)
     home = str(Path.home())
 
-    def kinds(text: str) -> list[str]:
+    def kinds(text: str, is_name: bool = False) -> list[str]:
         found = []
-        if any(address in addresses for address in addresses_in(text)) or (host_names and host_word.search(text)):
+        if any(address in addresses for address in addresses_in(text)) or (host_names and (host_part if is_name else host_word).search(text)):
             found.append('a real address or host name')
         if runner.search(text):
             found.append('the runner id')
@@ -144,31 +147,39 @@ def decode(data: bytes) -> str | None:
     return None if '\0' in text else text
 
 
-def findings_in(repo: Path, remote_name: str, updates: list[str], kinds) -> list[str]:
+def on_remote(repo: Path, ids: list[str]) -> list[str]:
+    """The commits among the ids the remote sent for this push that this clone has. One it has not fetched leaves
+    nothing out."""
+    present = []
+    for oid in ids:
+        if oid.strip('0'):
+            try:
+                read(repo, 'cat-file', '-e', f'{oid}^{{commit}}')
+                present.append(oid)
+            except source.SnapshotError:
+                pass
+    return present
+
+
+def findings_in(repo: Path, updates: list[str], kinds) -> list[str]:
     findings, seen_commits, seen_files = [], set(), set()
 
-    def look(where: str, data: bytes) -> None:
+    def look(where: str, data: bytes, is_name: bool = False) -> None:
         text = decode(data)
-        findings.extend(f'{where}: {kind}' for kind in ([UNSEARCHABLE] if text is None else kinds(text)))
+        findings.extend(f'{where}: {kind}' for kind in ([UNSEARCHABLE] if text is None else kinds(text, is_name)))
 
-    for update in updates:
-        _, tip, ref, theirs = update.split()
+    rows = [update.split() for update in updates]
+    public = on_remote(repo, [theirs for _, _, _, theirs in rows])
+    for _, tip, ref, _ in rows:
         if not tip.strip('0'):  # a deletion publishes nothing
             continue
-        look('the ref name', ref.encode())
+        look('the ref name', ref.encode(), is_name=True)
         while (kind := read(repo, 'cat-file', '-t', tip).strip()) == b'tag':
             tag = read(repo, 'cat-file', 'tag', tip)
             look(f'tag object {tip[:9]}', tag)
             tip = tag.split()[1].decode()
         if kind != b'commit':
             raise Refused('a pushed ref does not point at a commit, so it cannot be searched')
-        public = [f'--remotes={remote_name}']
-        if theirs.strip('0'):
-            try:
-                read(repo, 'cat-file', '-e', f'{theirs}^{{commit}}')
-                public.append(theirs)
-            except source.SnapshotError:
-                pass  # not fetched: nothing is left out on its account
         for commit in read(repo, 'rev-list', '--reverse', tip, '--not', *public).decode().split():
             if commit in seen_commits:
                 continue
@@ -183,7 +194,7 @@ def findings_in(repo: Path, remote_name: str, updates: list[str], kinds) -> list
                     continue
                 seen_files.add((path, oid))
                 name = decode(path)
-                in_name = [UNSEARCHABLE] if name is None else kinds(name)
+                in_name = [UNSEARCHABLE] if name is None else kinds(name, is_name=True)
                 findings.extend(f'commit {commit[:9]}, a file name (withheld): {kind}' for kind in in_name)
                 where = f'commit {commit[:9]}, {"a file whose name is withheld" if in_name else ascii(name)}'
                 if mode == b'160000':
@@ -217,7 +228,7 @@ def main(argv: list[str]) -> int:
             return install()
         if len(argv) != 2:
             raise Refused('usage: pre_push.py install (git runs it as: pre_push.py REMOTE URL)')
-        findings = findings_in(Path.cwd(), argv[0], sys.stdin.read().splitlines(), searcher())
+        findings = findings_in(Path.cwd(), sys.stdin.read().splitlines(), searcher())
         if findings:
             raise Refused('private values in what would be pushed:', *dict.fromkeys(findings))
         return 0
