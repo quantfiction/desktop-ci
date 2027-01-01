@@ -234,7 +234,7 @@ nothing below happens.
 
 - It is measurement. It runs last, after the result is written and the ledger settled, and nothing reads it back: no
   receipt, verdict or exit code can depend on it, and any failure is one line on stderr. It can hold the locks for up to
-  30 s more; a few seconds is normal.
+  about 50 s more; a few seconds is normal.
 - The job, its request and its pinned code are the same with and without it. The rows come from a second, read-only
   command: root on the guest only drops to the project's account, without a network, which reads the reports of its last
   job (`guest/test_rows.py`). It takes no lock there, so a job that starts meanwhile simply ends it.

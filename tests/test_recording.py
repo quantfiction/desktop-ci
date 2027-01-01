@@ -115,12 +115,15 @@ class RecordingTests(ControllerFixture):
         self.assertEqual(self.run_quiet(self.args()), remote.EXIT_GREEN)
 
 
-    def test_hostile_names_in_one_file_cannot_hold_the_locks(self):
-        slow = answer([report(tests=[['a-' * 500, 'passed', 1]] * 1000)])
-        clock = iter(range(10_000))  # each look at the clock is a second later
-        with patch.object(recording.time, 'monotonic', lambda: next(clock)), self.assertRaisesRegex(ValueError, 'too long'):
-            recording.parse_rows([slow], 'every')
-        self.assertLess(next(clock), recording.CHECK_SECONDS + 5)
+    def test_hostile_names_cannot_hold_the_locks(self):
+        tests = report(tests=[['a-' * 500, 'passed', 1]] * 1000)
+        empty = report(file='a-' * 500, tests=[])
+        files = {**empty, 'files': empty['files'] * 1000}
+        for slow in (tests, files):
+            clock = iter(range(10_000))  # each look at the clock is a second later
+            with patch.object(recording.time, 'monotonic', lambda: next(clock)), self.assertRaisesRegex(ValueError, 'too long'):
+                recording.parse_rows([answer([slow])], 'every')
+            self.assertLess(next(clock), recording.CHECK_SECONDS + 5)
 
     def test_a_job_that_reused_test_results_is_not_a_full_run(self):
         def chose(carried, *tasks):

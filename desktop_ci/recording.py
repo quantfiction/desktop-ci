@@ -118,16 +118,22 @@ def parse_rows(lines: list[str], selection: str) -> tuple[list[dict], int]:
         raise ValueError('too many reports')
     reports, files, tests = [], 0, 0
     until = time.monotonic() + CHECK_SECONDS
+
+    def in_time() -> None:  # before every name that is matched: a file's and a report's too, not only a test's
+        if time.monotonic() > until:
+            raise ValueError('checking the answer took too long')
+
     for report in answer['reports']:
+        in_time()
         rows = []
         for one in report['files']:
+            in_time()
             files, tests = files + 1, tests + len(one['tests'])
             if files > MAX_FILES or tests > MAX_TESTS:
                 raise ValueError('too many tests')
             checked = []
             for name, result, took in one['tests']:
-                if time.monotonic() > until:
-                    raise ValueError('checking the answer took too long')
+                in_time()
                 checked.append({'name': text(name), 'result': outcome(result), 'duration_ms': millis(took)})
             rows.append({'file': text(one['file']), 'project': None, 'result': outcome(one['result']),
                          'duration_ms': millis(one['duration_ms']),
