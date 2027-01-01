@@ -225,6 +225,22 @@ fields. A green full check needs a positive, failure-free census when the
 config selects one or a profile requires it; a project with `census = "none"`
 and no profile is judged on step exits alone.
 
+## Keeping every test's time (optional)
+
+`record_runs = "/folder"`, a top-level key in the controller's `config.toml`, makes each job with a valid result leave
+`desktop-<job id>/` in that folder on the controller's machine: the job with its steps and task times, and one file per
+test report with each test's file, name, result and time (`desktop_ci/recording.py` has the layout). Without the key
+nothing below happens.
+
+- It is measurement. It runs last, after the result is written and the ledger settled, and nothing reads it back: no
+  receipt, verdict or exit code can depend on it, and any failure is one line on stderr. It can hold the locks for up to
+  30 s more; a few seconds is normal.
+- The job, its request and its pinned code are the same with and without it. The rows come from a second, read-only
+  command: root on the guest only drops to the project's account, without a network, which reads the reports of its last
+  job (`guest/test_rows.py`). It takes no lock there, so a job that starts meanwhile simply ends it.
+- The reports are the job's own writing. The controller checks type, range and count of every field, caps the size, takes
+  secrets out of names, and never keeps failure messages or output.
+
 ## Verifying a receipt
 
 `desktop-ci verify-receipt` (`desktop_ci/receipt.py`) is the one definition of a valid receipt, so a caller

@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from desktop_ci import config as project_config  # noqa: E402
 from desktop_ci import protocol  # noqa: E402
@@ -69,6 +70,9 @@ class ControllerFixture(unittest.TestCase):
         self.result_file = self.root / 'result.json'
         os.environ['XDG_STATE_HOME'] = str(self.root / 'state')
         self.addCleanup(os.environ.pop, 'XDG_STATE_HOME', None)
+        config = patch.dict(os.environ, {'XDG_CONFIG_HOME': str(self.root / 'config')})  # never this machine's own
+        config.start()
+        self.addCleanup(config.stop)
         self.config = project_config.parse(CONFIG_TOML)
         self.sent = None
         self.original = remote.tailscale

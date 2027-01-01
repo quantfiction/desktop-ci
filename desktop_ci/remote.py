@@ -548,16 +548,26 @@ def run(args: argparse.Namespace) -> int:
 def run_locked(args, conf, repo, commit, config, raw_config, files, profile, hashes, seconds,
                bound, required, required_sha) -> int:
     """One job, with the machine locks held. A job of a project with a [cache] table gets the ledger work around it."""
+    from . import recording
+    kept: list[dict] = []
     if 'cache' in config:
         from . import cachejob  # imported only here: a job without [cache] never loads it
-        return cachejob.run(args, run_job, (conf, repo, commit, config, raw_config, files, profile, hashes, seconds,
-                                            bound, required, required_sha)).exit
-    return run_job(args, conf, repo, commit, config, raw_config, files, profile, hashes, seconds,
-                   bound, required, required_sha)
+        report = cachejob.run(args, run_job, (conf, repo, commit, config, raw_config, files, profile, hashes, seconds,
+                                              bound, required, required_sha))
+        code = report.exit
+        if code in (EXIT_GREEN, EXIT_RED) and report.result:
+            kept.append(report.result)
+    else:
+        code = run_job(args, conf, repo, commit, config, raw_config, files, profile, hashes, seconds,
+                       bound, required, required_sha, done=kept.append)
+    for result in kept:  # last, with the result written and the ledger settled: nothing depends on it
+        recording.save(conf, result)
+    return code
 
 
 def run_job(args, conf, repo, commit, config, raw_config, files, profile, hashes, seconds,
-            bound, required, required_sha, cache=None) -> int:
+            bound, required, required_sha, cache=None, done=None) -> int:
+    """DONE, if given, gets the validated result of a green or red job, after it is written."""
     with tempfile.TemporaryDirectory(prefix='desktop-ci-') as scratch:
         bundle = Path(scratch) / 'bundle'
         try:
@@ -634,7 +644,9 @@ def run_job(args, conf, repo, commit, config, raw_config, files, profile, hashes
             json.dump(result, out, sort_keys=True)
             out.write('\n')
     else:
-        print(json.dumps(result, sort_keys=True))
+        print(json.dumps(result, sort_keys=True), flush=True)
+    if done:
+        done(result)
     metrics = result['metrics']
     if result['exit_code'] == 0:
         detail = ''

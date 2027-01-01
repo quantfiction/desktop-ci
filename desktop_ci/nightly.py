@@ -45,7 +45,7 @@ from pathlib import Path
 
 from . import cachejob
 from . import ledger as ledger_mod
-from . import protocol, receipt, source
+from . import protocol, receipt, recording, source
 
 EXIT_GREEN, EXIT_RED, EXIT_USAGE, EXIT_UNAVAILABLE, EXIT_DISAGREE, EXIT_DEFERRED = 0, 1, 2, 3, 4, 75
 HOLD_MAX_AGE_HOURS = 8.0
@@ -329,7 +329,9 @@ def main(argv: list[str], *, run=None, now_fn=datetime.now, sleep=time.sleep, cl
                 cachejob.ledger_for(config, bound).distrust(f'nightly {outcome}: {reason}')
             except (ledger_mod.LedgerError, OSError):
                 say('the ledger could not be marked distrusted')
-        return finish(outcome, code, reason, job_id=report.job_id, compared_job=(earlier or {}).get('job_id'),
+        code = finish(outcome, code, reason, job_id=report.job_id, compared_job=(earlier or {}).get('job_id'),
                       compared_cache=(earlier or {}).get('cache'))
+        recording.save(conf, report.result)
+        return code
     finally:
         locks.release()
