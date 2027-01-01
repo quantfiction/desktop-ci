@@ -21,8 +21,8 @@ from tests.test_remote import ControllerFixture
 GUEST = ROOT / 'desktop_ci' / 'guest'
 
 
-def answer(reports, unread=0):
-    raw = json.dumps({'reports': reports, 'unread': unread}).encode()
+def answer(reports, unread=0, steps=()):
+    raw = json.dumps({'reports': reports, 'steps': steps, 'unread': unread}).encode()
     return 'CI_DESKTOP_TESTS: ' + base64.b64encode(zlib.compress(raw)).decode()
 
 
@@ -63,12 +63,14 @@ class RecordingTests(ControllerFixture):
 
     def test_a_job_leaves_its_run_and_every_test(self):
         self.enable()
-        code, sent, _ = self.job(answer([report()]), exit_code=1)
+        code, sent, _ = self.job(answer([report()], steps=[['types', 1234.4], ['bad', -1], ['none', None], ['token=abc', 5]]), exit_code=1)
         folder = self.log / ('desktop-' + sent[0]['job_id'])
         self.assertEqual((code, list(self.log.iterdir())), (remote.EXIT_RED, [folder]))
         run = json.loads((folder / 'run.json').read_text())
         self.assertEqual((run['id'], run['machine'], run['project'], run['commit'], run['result'], run['exit_code']),
                          ('desktop:' + sent[0]['job_id'], 'desktop', 'demo', self.sha, 'failed', 1))
+        self.assertEqual([(s['name'], s['duration_ms']) for s in run['steps'] if s['kind'] == 'step'][-2:],
+                         [('types', 1234), ('token=***', 5)])
         tests = json.loads((folder / 'tests-1.json').read_text())
         self.assertEqual((tests['lane'], tests['files'][0]['file'], tests['files'][0]['duration_ms']),
                          ('@x/app#test', 'src/a.test.ts', 10.0))
@@ -144,7 +146,7 @@ class GuestReaderTests(unittest.TestCase):
             vitest = home / 'tmp' / 'preflight-runs' / 'r1' / 'vitest'
             repo.mkdir(parents=True)
             vitest.mkdir(parents=True)
-            (repo / '.preflight-history.jsonl').write_text(json.dumps({'sha': sha, 'log_dir': log_dir}) + '\n')
+            (repo / '.preflight-history.jsonl').write_text(json.dumps({'sha': sha, 'log_dir': log_dir, 'steps': {'types': 1234, 'build': 5}}) + '\n')
             for name, text in suites(repo).items():
                 (vitest / name).write_text(text)
             os.symlink('/etc/hostname', vitest / 'link.json')
@@ -163,7 +165,8 @@ class GuestReaderTests(unittest.TestCase):
             return {'@x+app#test.json': good, 'broken#test.json': '{'}
         code, lines = self.read(suites)
         self.assertEqual(code, 0)
-        reports, unread = recording.parse_rows(lines, 'every')
+        reports, steps, unread = recording.parse_rows(lines, 'every')
+        self.assertEqual([(s['name'], s['duration_ms']) for s in steps], [('types', 1234), ('build', 5)])
         self.assertEqual((unread, len(reports), reports[0]['lane'], reports[0]['duration_ms']), (2, 1, '@x/app#test', 60))
         file = reports[0]['files'][0]
         self.assertEqual((file['file'], file['result'], file['duration_ms']), ('src/a.test.ts', 'passed', 50.5))

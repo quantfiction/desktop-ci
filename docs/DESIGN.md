@@ -238,7 +238,9 @@ nothing below happens.
 - The job, its request and its pinned code are the same with and without it. The rows come from a second, read-only
   command: root on the guest only drops to the project's account, without a network, which reads the reports of its last
   job (`guest/test_rows.py`). It takes no lock there, so a job that starts meanwhile simply ends it.
-- The reports are the job's own writing. The controller checks type, range and count of every field, caps the size, takes
+- A project whose checks don't run through Turbo can name its own steps: an object `steps` in a history row, name to
+  milliseconds (`{"types": 3100, "build": 2400}`, at most 64). The census ignores it; only this copy keeps it.
+- The reports and those steps are the job's own writing. The controller checks type, range and count of every field, caps the size, takes
   secrets out of names, and never keeps failure messages or output.
 
 ## Verifying a receipt

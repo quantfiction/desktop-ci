@@ -3,7 +3,8 @@
 Off unless the user config names a folder: `record_runs = "/path"` in ~/.config/desktop-ci/config.toml. Then each job
 with a valid result leaves one folder there, `desktop-<job id>`, which appears complete or not at all:
 
-    run.json       the job: project, commit, result, times, and its steps (kind `phase`) and Turbo tasks (kind `task`)
+    run.json       the job: project, commit, result, times, and its steps (kind `phase`), Turbo tasks (kind `task`)
+                   and what the checks say of their own steps (kind `step`)
     tests-N.json   one per test report: its files and their tests
 
 It is measurement, not evidence. It runs after the result is validated and written, it is given a copy, and whatever goes
@@ -13,6 +14,7 @@ read-only command on the guest, so the job and its pinned code are the same with
 from __future__ import annotations
 
 import base64
+import contextlib
 import json
 import math
 import os
@@ -31,7 +33,7 @@ FETCH_SECONDS = 30  # a gate waits for this; a few seconds is normal
 CHECK_SECONDS = 20  # the names are the job's own text, and matching them must not take for ever either
 MAX_LINE = 8 << 20
 MAX_ROWS = 16 << 20  # unpacked; parsing it can take 20 times as much memory. A MindHive job is about 3 MB
-MAX_REPORTS, MAX_FILES, MAX_TESTS = 64, 10_000, 100_000
+MAX_REPORTS, MAX_FILES, MAX_TESTS, MAX_STEPS = 64, 10_000, 100_000, 64
 MAX_MS = 4 * 60 * 60 * 1000
 RESULTS = ('passed', 'failed', 'skipped', 'not_run')
 JOB_ID = re.compile('[0-9a-f]{32}')
@@ -104,8 +106,8 @@ def outcome(value) -> str:
     return value
 
 
-def parse_rows(lines: list[str], selection: str) -> tuple[list[dict], int]:
-    """The guest's answer as test reports in the run log's own form, checked field by field."""
+def parse_rows(lines: list[str], selection: str) -> tuple[list[dict], list[dict], int]:
+    """The guest's answer in the run log's own form, checked field by field: test reports, steps, reports it couldn't read."""
     found = [line.split(': ', 1)[1] for line in lines if line.startswith('CI_DESKTOP_TESTS: ')]
     if len(found) != 1 or len(found[0]) > MAX_LINE:
         raise ValueError('no single answer')
@@ -141,10 +143,15 @@ def parse_rows(lines: list[str], selection: str) -> tuple[list[dict], int]:
         reports.append({'v': 1, 'runner': 'vitest', 'lane': text(report['task'], 200), 'selection': selection,
                         'duration_ms': round(millis(report['duration_ms']) or 0),
                         'result': 'passed' if report['success'] is True else 'failed', 'files': rows})
-    return reports, answer['unread']
+    steps = []
+    for name, took in answer['steps'][:MAX_STEPS]:
+        in_time()
+        with contextlib.suppress(ValueError, TypeError):  # a step that makes no sense is left out; the tests are still worth keeping
+            steps.append({'kind': 'step', 'name': text(name, 100), 'duration_ms': round(millis(took)), 'result': 'unknown'})
+    return reports, steps, answer['unread']
 
 
-def fetch_tests(conf: dict, result: dict) -> tuple[list[dict], int]:
+def fetch_tests(conf: dict, result: dict) -> tuple[list[dict], list[dict], int]:
     script = FETCH.replace('LIMIT', str(MAX_LINE)).replace('SECONDS', str(FETCH_SECONDS - 8))
     request = {'project': result['project'], 'job': result['job_id'], 'code': (GUEST / 'test_rows.py').read_text(),
                'census': (GUEST / 'census.py').read_text()}
@@ -167,12 +174,16 @@ def ended_as(code) -> str:
     return 'unknown' if code is None else 'passed' if code == 0 else 'failed'
 
 
-def run_row(result: dict, ended: float) -> dict:
+def run_row(result: dict, ended: float, own_steps: list[dict]) -> dict:
     code = result['exit_code']
     steps = [{'kind': 'phase', 'name': step['name'], 'duration_ms': step['duration_ms'],
               'result': ended_as(step['exit_code'])} for step in result['steps']]
     steps += [{'kind': 'task', 'name': task['task'], 'duration_ms': task['seconds'] * 1000, 'cache': task['cache'],
                'result': ended_as(task['exit_code'])} for task in result['metrics'].get('task_times') or []]
+    # What the checks' own phases took, which the job has in whole seconds; `own_steps` is finer, where a project names any.
+    steps += [{'kind': 'step', 'name': 'checks: ' + phase, 'duration_ms': result['metrics'][phase + '_s'] * 1000, 'result': 'unknown'}
+              for phase in ('lint', 'typecheck', 'test') if result['metrics'].get(phase + '_s') is not None]
+    steps += own_steps
     return {'v': 1, 'id': 'desktop:' + result['job_id'], 'name': result['operation'], 'kind': 'gate', 'machine': 'desktop',
             'project': result['project'], 'commit': result['commit'], 'code': result['commit'], 'dirty': False,
             'started_ms': round(ended * 1000) - result['duration_ms'], 'duration_ms': result['duration_ms'],
@@ -201,15 +212,16 @@ def save(conf: dict, result: dict | None) -> None:
         name = 'desktop-' + result['job_id']
         partial = Path(target) / ('.' + name)  # a name that starts with a dot is still being written
         reports: list[dict] = []
+        steps: list[dict] = []
         note = ''
         if result['operation'] != 'bisect':
             try:
-                reports, unread = fetch_tests(conf, result)
+                reports, steps, unread = fetch_tests(conf, result)
                 note = f' ({unread} reports unreadable)' if unread else ''
             except Exception as error:  # noqa: BLE001  (the job itself is still worth a row)
                 note = f' (without its tests: {type(error).__name__})'
         partial.mkdir(mode=0o700)
-        write(partial, 'run.json', run_row(result, ended))
+        write(partial, 'run.json', run_row(result, ended, steps))
         for number, report in enumerate(reports, 1):
             write(partial, f'tests-{number}.json', report)
         os.rename(partial, Path(target) / name)

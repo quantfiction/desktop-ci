@@ -36,8 +36,8 @@ def checkout(census, home):
     return f'{home}/profiles/{names[0]}/work/repo'
 
 
-def log_dir_of(census, repo, commit):
-    """The log folder of the job's test phase, from the history its checks wrote for COMMIT."""
+def history(census, repo, commit):
+    """The rows its checks wrote for COMMIT."""
     fd = census.open_dir(repo)
     try:
         text = census.read_file(fd, '.preflight-history.jsonl', census.MAX_HISTORY_BYTES).decode('utf-8', 'replace')
@@ -46,6 +46,17 @@ def log_dir_of(census, repo, commit):
     rows = [json.loads(line) for line in text.splitlines()]
     if not all(commit.startswith(row['sha']) and len(row['sha']) >= 7 for row in rows):
         raise census.CensusError('the history is for another commit')
+    return rows
+
+
+def steps_of(rows):
+    """[name, ms] of each step a row names in its optional `steps` object."""
+    named = (row.get('steps') for row in rows)
+    return [[name, took] for steps in named if type(steps) is dict for name, took in steps.items()]
+
+
+def log_dir_of(census, rows):
+    """The log folder of the job's test phase."""
     path = os.path.normpath(next(row['log_dir'] for row in reversed(rows) if type(row.get('log_dir')) is str))
     if not path.startswith(census.RUNS_ROOT + '/'):
         raise census.CensusError('the test log directory is outside the runs root')
@@ -67,9 +78,10 @@ def file_row(census, suite, repo):
 
 
 def collect(census, home, commit):
-    """{'reports': [{task, duration_ms, success, files}], 'unread': how many were left out}"""
+    """{'reports': [{task, duration_ms, success, files}], 'steps': [[name, ms]], 'unread': how many reports were left out}"""
     repo = checkout(census, home)
-    fd = census.open_dir(home + log_dir_of(census, repo, commit) + '/vitest')  # the job's /tmp is the project's tmp
+    rows = history(census, repo, commit)
+    fd = census.open_dir(home + log_dir_of(census, rows) + '/vitest')  # the job's /tmp is the project's tmp
     reports, unread, budget = [], 0, MAX_ALL_BYTES
     try:
         for name in sorted(name for name in names_in(census, fd) if census.REPORT_NAME.fullmatch(name))[:census.MAX_REPORTS]:
@@ -86,7 +98,7 @@ def collect(census, home, commit):
                 unread += 1
     finally:
         os.close(fd)
-    return {'reports': reports, 'unread': unread}
+    return {'reports': reports, 'steps': steps_of(rows), 'unread': unread}
 
 
 def main(argv):
